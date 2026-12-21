@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>Scent shelf</title>
+<title>Scent Shelf</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06070a">
+<meta name="theme-color" content="#0B0B0C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,264 +13,595 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var t='dark';
+  try{var s=localStorage.getItem('scent-shelf-theme');if(s==='light'||s==='dark')t=s}catch(e){}
+  document.documentElement.setAttribute('data-theme',t);
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute('content',t==='light'?'#F6F6F4':'#0B0B0C');
+})();
+</script>
 <style>
-:root{color-scheme:dark;--bg:#06070a;--ink:#eef0f5;--mute:#9aa1b4;--line:#22263a;--card:#0f1119;--deep:#8fe3ff;--lime:#cfefff;--coral:#ff7a66}
+:root,
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0B0C;--surface:#141416;--surface-2:#17171A;--surface-3:#1E1D1B;--line:#262421;--line-strong:#3A3630;
+  --ink:#F2EFE9;--mute:#8A857C;--faint:#5F5B54;
+  --accent:#C6A46C;--accent-ink:#0B0B0C;--accent-soft:rgba(198,164,108,.14);
+  --seg-track:#17171A;--seg-on:#2A2825;--seg-on-ink:#F2EFE9;--input-bg:#141416;
+  --tab-bg:rgba(16,16,18,.78);--tab-blur:blur(22px) saturate(150%);--tab-line:rgba(198,164,108,.22);--tab-idle:#7D7870;--tab-on-ink:#F2EFE9;--tab-on-icon:#C6A46C;--home-indicator:#F2EFE9;
+  --sheet-bg:#141416;--scrim:rgba(0,0,0,.55);
+  --buy:#8FBF9A;--maybe:#D9B36A;--skip:#D98A7A;
+  --danger:#D98A7A;--danger-bg:#2A1714;
+  --love:#C6A46C;
+  --r-card:16px;--r-control:12px;--r-seg:9px;--r-seg-thumb:7px;--r-sheet:22px;--r-pill:999px;
+  --bw:1px;--bw-hair:.5px;
+  --shadow-card:none;
+  --shadow-sheet:0 -18px 40px rgba(0,0,0,.55);
+  --bottle-shadow:drop-shadow(0 14px 14px rgba(0,0,0,.72));
+  --bottle-shadow-sm:drop-shadow(0 8px 8px rgba(0,0,0,.65));
+  --stage:radial-gradient(ellipse 70% 60% at 66% 55%,#1E1D1B 0,#0F0F10 55%,#0B0B0C 100%);
+  --fade-rgb:11,11,12;
+  --fam-sweet:#C08A4E;  --fam-sweet-bg:rgba(192,138,78,.16);
+  --fam-spice:#B5604A;  --fam-spice-bg:rgba(181,96,74,.16);
+  --fam-oud:#9C7350;    --fam-oud-bg:rgba(156,115,80,.16);
+  --fam-fruity:#C98A55; --fam-fruity-bg:rgba(201,138,85,.16);
+  --fam-citrus:#C9B25A; --fam-citrus-bg:rgba(201,178,90,.16);
+  --fam-woody:#8E9A62;  --fam-woody-bg:rgba(142,154,98,.16);
+  --fam-aqua:#6E9BB0;   --fam-aqua-bg:rgba(110,155,176,.16);
+  --fam-leather:#9A93A6;--fam-leather-bg:rgba(154,147,166,.16);
+  --fam-green:#6FA184;  --fam-green-bg:rgba(111,161,132,.16);
+  --contact:rgba(0,0,0,.6);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F6F6F4;--surface:#FFFFFF;--surface-2:#EBEAE6;--surface-3:#F1F0EC;--line:#E4E3DF;--line-strong:#D4D3CE;
+  --ink:#18181B;--mute:#71717A;--faint:#A1A1AA;
+  --accent:#1B3B32;--accent-ink:#FFFFFF;--accent-soft:rgba(27,59,50,.08);
+  --seg-track:#E7E5DF;--seg-on:#FFFFFF;--seg-on-ink:#18181B;--input-bg:#FFFFFF;
+  --tab-bg:rgba(249,248,245,.80);--tab-blur:blur(22px) saturate(160%);--tab-line:rgba(0,0,0,.10);--tab-idle:#8B8880;--tab-on-ink:#1B3B32;--tab-on-icon:#1B3B32;--home-indicator:#18181B;
+  --sheet-bg:#F6F6F4;--scrim:rgba(24,24,27,.35);
+  --buy:#2F7A4F;--maybe:#9A7222;--skip:#B4453A;
+  --danger:#B4453A;--danger-bg:#F8E7E3;
+  --love:#B08A4A;
+  --shadow-card:0 1px 3px rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.04);
+  --shadow-sheet:0 -12px 36px rgba(0,0,0,.14);
+  --bottle-shadow:drop-shadow(0 12px 10px rgba(30,25,20,.20));
+  --bottle-shadow-sm:drop-shadow(0 4px 4px rgba(30,25,20,.18));
+  --stage:radial-gradient(ellipse 70% 60% at 66% 55%,#FFFFFF 0,#F6F6F4 70%);
+  --fade-rgb:246,246,244;
+  --fam-sweet:#7A5524;  --fam-sweet-bg:#F3E8D6;
+  --fam-spice:#7A3B30;  --fam-spice-bg:#EFE3E0;
+  --fam-oud:#6B4A2C;    --fam-oud-bg:#F1E7DA;
+  --fam-fruity:#8A5524; --fam-fruity-bg:#F5E9D8;
+  --fam-citrus:#7A6520; --fam-citrus-bg:#F4EED6;
+  --fam-woody:#3D5236;  --fam-woody-bg:#E6EBE3;
+  --fam-aqua:#345760;   --fam-aqua-bg:#E3EAEC;
+  --fam-leather:#55516A;--fam-leather-bg:#E9E7EE;
+  --fam-green:#2F5E45;  --fam-green-bg:#E3EEE7;
+  --contact:rgba(30,25,20,.22);
+}
+:root{
+  --font-display:'Bodoni Moda','Bodoni 72',Didot,'Times New Roman',serif;
+  --font-ui:-apple-system,BlinkMacSystemFont,'DM Sans','SF Pro Text','Segoe UI',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
-.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#141a2e 0,#06070a 60%);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 20%,#fff8,transparent),radial-gradient(1px 1px at 72% 14%,#fff9,transparent),radial-gradient(1.5px 1.5px at 40% 60%,#fff6,transparent),radial-gradient(1px 1px at 88% 52%,#fff7,transparent),radial-gradient(1px 1px at 25% 82%,#fff5,transparent),radial-gradient(1.5px 1.5px at 58% 34%,#fff7,transparent),radial-gradient(1px 1px at 6% 50%,#fff6,transparent),radial-gradient(1px 1px at 94% 88%,#fff5,transparent);pointer-events:none}
-.hero h1{font-size:clamp(32px,5vw,52px);position:relative}
-.hero p{color:var(--mute);margin:.4rem 0 0;max-width:62ch;position:relative}
-.world{perspective:1200px;margin-top:20px;position:relative}
-.isles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,2vw,28px);transform:rotateX(14deg);transform-style:preserve-3d}
-.isle{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;animation:bob 7s ease-in-out infinite;transform-style:preserve-3d}
-.isle:nth-child(3n+2){margin-top:34px}.isle:nth-child(3n){margin-top:12px}
-.isle:nth-child(2){animation-delay:-2s}.isle:nth-child(3){animation-delay:-4s}.isle:nth-child(4){animation-delay:-1s}.isle:nth-child(5){animation-delay:-5s}.isle:nth-child(6){animation-delay:-3s}.isle:nth-child(7){animation-delay:-6s}.isle:nth-child(8){animation-delay:-2.5s}.isle:nth-child(9){animation-delay:-4.5s}
-.isle svg{width:100%;max-width:230px;height:auto;display:block;transition:transform .3s}
-.isle:hover svg,.isle:focus-visible svg{transform:translateY(-6px) scale(1.04)}
-.isle .nm{font:600 15px "Inter Tight",sans-serif;margin-top:-4px;text-align:center}
-.isle .ct{font-size:13px;color:var(--mute)}
-.isle.empty-isle svg{opacity:.38}.isle.empty-isle .ct{color:var(--coral)}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@media(prefers-reduced-motion:reduce){.isle{animation:none}}
-@media(max-width:560px){.hero{padding-top:calc(env(safe-area-inset-top,0px) + 1.2rem)}.hero h1{font-size:30px}.hero p{font-size:14px}.cab{padding:7px 7px 0}.isles{transform:none}.isle:nth-child(n){margin-top:0}.isle .nm{font-size:13px}}
-.cab{margin-top:16px;padding:10px 10px 0;border-radius:8px;background:repeating-linear-gradient(92deg,#5b3a22 0 3px,#4e311c 3px 7px,#62402a 7px 9px),#53361f;box-shadow:0 30px 50px -20px #000,inset 0 0 0 1px #7a5232;position:relative}
-.cab::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-14px;height:16px;border-radius:3px;background:linear-gradient(180deg,#6d472a,#3a2414);box-shadow:0 8px 14px #000}
-.crow,.board{display:flex;gap:var(--dv)}.crow{background:#5a3a21}
-.cub{position:relative;flex:1 0 var(--w);height:var(--h);background:linear-gradient(180deg,#140d08,#22160d 60%,#1a110a)}
-.cub{box-shadow:inset 3px 0 6px #000,inset -3px 0 6px #000}
-.cub::before{content:"";position:absolute;left:6%;right:6%;top:0;height:3px;background:var(--lt);box-shadow:0 0 10px 3px var(--lt);z-index:3}
-.cub::after{content:"";position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 75% 100% at 50% 0,var(--lt),transparent 72%);opacity:.38;pointer-events:none;z-index:1}
-.row3{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:space-evenly;align-items:flex-end;gap:6px;z-index:2;padding:0 4px}
-.board{height:14px;background:linear-gradient(180deg,#8a5d38 0,#6d4628 30%,#4a2e18);box-shadow:0 4px 6px #000a;position:relative;z-index:4}.bp{flex:1 0 var(--w);position:relative;display:flex;justify-content:center}
-.plate{align-self:center;font:600 9px Inter,sans-serif;letter-spacing:.02em;color:#2a1a0c;background:linear-gradient(180deg,#e8cf8e,#b8964f);padding:0 5px;border-radius:2px;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis}
-.bt{background:none;border:0;padding:0;cursor:pointer;width:var(--bw);flex:none;display:flex;flex-direction:column;align-items:center;transition:transform .3s,opacity .3s;position:relative}
-.rackscroll{overflow-x:auto;overflow-y:hidden;padding:0 8px 22px;margin:0 -8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-.cab{min-width:100%}
-.nc{display:block;width:calc(var(--bw) + 4px);margin-top:3px;font:600 8.5px/1.15 Inter,sans-serif;color:#2a1d10;background:linear-gradient(180deg,#f6efdd,#e4d7b8);border-radius:3px;padding:2px 2px;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;position:relative;z-index:1;box-shadow:0 1px 2px #000}
-.bt svg,.bt img{width:var(--bw);height:calc(var(--bw)*2.2);display:block;position:relative;z-index:1;flex:none}
-.bt img{object-fit:contain;object-position:bottom;filter:drop-shadow(0 3px 2px #000)}
-.bt:hover{transform:translateY(-2px)}
-.bt .gl{position:absolute;left:-10px;right:-10px;bottom:-6px;height:80%;border-radius:50%;background:radial-gradient(ellipse at 50% 75%,var(--lt),transparent 70%);opacity:0;transition:opacity .3s}
-.bt.on{transform:translateY(-6px) scale(1.08);z-index:3}.bt.on .gl{opacity:1}
-.bt.mate .gl{opacity:.75;background:radial-gradient(ellipse at 50% 75%,#fff,transparent 70%)}
-.cab.picking .bt:not(.on):not(.mate){opacity:.25}
-.bt.ghost{opacity:.32}
-.smoke{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.smoke i{position:absolute;bottom:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,60,.35),transparent 65%);animation:rise 9s linear infinite}
-.smoke i:nth-child(2){left:30%;animation-delay:-3s}.smoke i:nth-child(3){left:60%;animation-delay:-6s}.smoke i:nth-child(4){left:82%;animation-delay:-1.5s}
-@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-160px) scale(1.6);opacity:0}}
-@media(prefers-reduced-motion:reduce){.smoke i{animation:none;opacity:.5}}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:30px;font-size:14px;color:var(--mute);position:relative}
-.pick{margin-top:18px;background:#0d0f17;border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
-.occ{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:#1d2133;color:var(--ink);margin:2px 4px 2px 0}
-.el-head{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:22px;align-items:center}
-@media(max-width:600px){
-.el-head{grid-template-columns:minmax(0,1fr)}.el-head svg{max-width:200px}}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
-.tabs a[aria-current=page]{background:var(--ink);color:#06070a;border-color:var(--ink)}
-.tabs .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs .row::-webkit-scrollbar{display:none}.tabs a{flex:0 0 auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.card h3{font-size:19px}.house{color:var(--mute);font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chip{font-size:13px;padding:2px 10px;border-radius:999px;color:#fff}
-.tier{font-size:14px;margin:4px 0}.tier b{display:inline-block;width:3.6em;color:var(--mute);font-weight:500}
-.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;border:1px solid var(--line)}
-.love{background:var(--deep);color:#06070a;border-color:transparent}.dis{background:var(--coral);color:#fff;border-color:transparent}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
-textarea{min-height:70px}
-label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
-button.b{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
-button.p{background:var(--ink);color:#06070a;border-color:var(--ink)}
-button.x{color:var(--coral)}
-:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.pair{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.ratio{font:700 22px "Inter Tight",sans-serif;color:var(--deep);white-space:nowrap}
-.score{height:8px;border-radius:4px;background:var(--line);width:90px;overflow:hidden}.score i{display:block;height:100%;background:var(--deep)}
-.why{color:var(--mute);font-size:14px}
-.verdict{font:700 30px "Inter Tight",sans-serif;margin:6px 0}
-.v-buy{color:#7ee2a8}.v-maybe{color:#f2c96b}.v-skip{color:var(--coral)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
-@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
-.note{font-size:14px;color:var(--mute)}
-.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
-.confirm{background:#2a1512;color:#ffd9d2;border-radius:10px;padding:10px;margin-top:10px}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-ui);font-size:16px;line-height:1.5;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.locked{overflow:hidden}
+h1,h2,h3,.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.005em;line-height:1.08;margin:0}
+.display i,h1 i,h2 i,h3 i{font-style:italic}
+.num,.temp,.ratio{font-variant-numeric:tabular-nums}
+.eyebrow{font:500 10.5px/1.3 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.eyebrow.acc{color:var(--accent)}
 a{color:inherit}
-</style>
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;overflow:hidden;margin:0;padding:0;border:0;min-height:0!important}
+:root[data-theme="dark"] .lt-only{display:none!important}
+:root[data-theme="light"] .dk-only{display:none!important}
 
+/* layout */
+main{max-width:640px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-top:calc(env(safe-area-inset-top,0px) + 12px);margin-bottom:14px}
+.top .tl{flex:1 1 auto}
+.brand{font:500 10.5px/1.3 var(--font-mono);letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+:root[data-theme="light"] .brand{font:500 14px/1.3 var(--font-ui);letter-spacing:0;text-transform:none;color:var(--mute)}
+.mast{font-family:var(--font-display);font-size:24px;line-height:1.1}
+.mast i{font-style:italic}
+.title{font-size:38px;line-height:1.02;margin:0 0 14px}
+.title i{font-style:italic}
+:root[data-theme="dark"] .title i,:root[data-theme="dark"] .mast i{color:var(--accent)}
+.acts{display:flex;gap:4px;align-items:center;flex:none}
+.cbtn,.plus{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;text-decoration:none;color:inherit}
+.cbtn span,.plus span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.cbtn span{border:1px solid var(--line-strong);font:italic 400 19px/1 var(--font-display);color:var(--accent);background:var(--surface)}
+:root[data-theme="light"] .cbtn span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.plus span{background:var(--accent);color:var(--accent-ink)}
+.plus svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+.wpill{min-height:44px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 11.5px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+:root[data-theme="light"] .wpill{border:0;box-shadow:var(--shadow-card);font:600 15px/1 var(--font-ui);letter-spacing:0;text-transform:none}
+.wpill svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5}
+.back{display:flex;align-items:center;min-height:44px;margin-top:calc(env(safe-area-inset-top,0px) + 4px);color:var(--accent);text-decoration:none;font:500 16px var(--font-ui);background:none;border:0;padding:0;cursor:pointer}
+.sum{font-size:13px;color:var(--mute);margin:-6px 0 12px}
+.lbl{font:500 10.5px/1.3 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
+:root[data-theme="light"] .lbl{font:500 13px var(--font-ui);letter-spacing:0;text-transform:none}
+.sect-h{font:italic 400 21px/1.15 var(--font-display);margin:26px 0 12px}
+.lede{font-size:17px;line-height:1.5;margin:0 0 16px}
+.note{font-size:14px;color:var(--mute);margin:8px 0}
+.why{color:var(--mute);font-size:14px;display:block}
+.nm{font-family:var(--font-display);font-weight:500;font-size:19px;line-height:1.15}
+
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;align-items:flex-start;padding:9px 10px calc(env(safe-area-inset-bottom,0px) + 18px);background:var(--tab-bg);-webkit-backdrop-filter:var(--tab-blur);backdrop-filter:var(--tab-blur);border-top:var(--bw-hair) solid var(--tab-line)}
+.tabbar::before{content:"";position:absolute;left:0;right:0;top:-26px;height:26px;background:linear-gradient(180deg,rgba(var(--fade-rgb),0),rgba(var(--fade-rgb),.95));pointer-events:none}
+.tabbar a{flex:1;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--tab-idle);font:500 10px var(--font-ui);text-decoration:none}
+.tabbar a svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current=page]{color:var(--tab-on-ink)}
+:root[data-theme="dark"] .tabbar a[aria-current=page] svg{stroke:var(--tab-on-icon)}
+
+/* segmented */
+.seg{display:flex;background:var(--seg-track);border-radius:var(--r-seg);padding:2px;margin:0 0 14px}
+:root[data-theme="dark"] .seg{border:1px solid var(--line)}
+.seg button,.seg label{flex:1;min-height:36px;border:0;background:none;border-radius:var(--r-seg-thumb);font:500 13px/1.15 var(--font-ui);color:var(--mute);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px 6px;text-align:center;margin:0}
+.seg .on,.seg .p,.seg [aria-pressed=true],.seg [aria-selected=true]{background:var(--seg-on);color:var(--seg-on-ink);font-weight:600}
+:root[data-theme="dark"] .seg .on,:root[data-theme="dark"] .seg [aria-pressed=true],:root[data-theme="dark"] .seg [aria-selected=true]{box-shadow:inset 0 0 0 1px var(--line-strong)}
+:root[data-theme="light"] .seg .on,:root[data-theme="light"] .seg [aria-pressed=true],:root[data-theme="light"] .seg [aria-selected=true]{box-shadow:0 1px 2px rgba(0,0,0,.10),0 0 0 .5px rgba(0,0,0,.04)}
+
+/* controls */
+input,select,textarea{font:16px var(--font-ui);color:var(--ink);background:var(--input-bg);border:1px solid var(--line);border-radius:var(--r-control);padding:10px 12px;min-height:44px;width:100%}
+:root[data-theme="light"] input,:root[data-theme="light"] select,:root[data-theme="light"] textarea{border-color:var(--line-strong)}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>input{flex:1 1 180px;width:auto}
+button.b,label.b,a.b{min-height:44px;padding:0 16px;border-radius:var(--r-control);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:600 15px var(--font-ui);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0;text-decoration:none}
+button.b svg,label.b svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+.b.p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.b.x{color:var(--danger)}
+.b.big{min-height:52px;font-size:16px}
+.b.wide{width:100%}
+button:disabled{opacity:.5}
+.search{position:relative;display:block;margin:0}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:1.7;pointer-events:none}
+.search input{padding-left:40px;border-radius:11px;background:var(--surface-2);border-color:transparent}
+:root[data-theme="dark"] .search input{border-color:var(--line)}
+:root[data-theme="light"] .search input{border-color:transparent}
+
+/* cards and lists */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;margin:0 0 14px;box-shadow:var(--shadow-card);color:inherit;font:inherit;text-align:left;display:block;width:100%}
+:root[data-theme="light"] .card{border-color:transparent}
+.card h2{font-size:26px;margin-bottom:6px}
+.card h3{font-size:19px;font-weight:500}
+.card h2 i{font-style:italic}
+button.card{cursor:pointer}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.house{color:var(--mute);font:500 10px/1.3 var(--font-mono);letter-spacing:.16em;text-transform:uppercase}
+:root[data-theme="light"] .house{font:500 12px/1.3 var(--font-ui);letter-spacing:0;text-transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:500 13px var(--font-ui);padding:4px 12px;border-radius:999px;border:0;background:var(--accent-soft);color:var(--ink);min-height:32px;display:inline-flex;align-items:center;cursor:pointer}
+.chip.avoid{background:var(--danger-bg);color:var(--danger)}
+.chip.like{background:var(--fam-green-bg);color:var(--fam-green)}
+.ftag{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--font-ui);padding:5px 10px;border-radius:999px;background:var(--fb);color:var(--fc);border:0;white-space:nowrap}
+.ftag i,.dot{width:6px;height:6px;border-radius:50%;background:var(--fc);display:inline-block;flex:none}
+.f-sweet{--fc:var(--fam-sweet);--fb:var(--fam-sweet-bg)}.f-spice{--fc:var(--fam-spice);--fb:var(--fam-spice-bg)}.f-oud{--fc:var(--fam-oud);--fb:var(--fam-oud-bg)}
+.f-fruity{--fc:var(--fam-fruity);--fb:var(--fam-fruity-bg)}.f-citrus{--fc:var(--fam-citrus);--fb:var(--fam-citrus-bg)}.f-woody{--fc:var(--fam-woody);--fb:var(--fam-woody-bg)}
+.f-aqua{--fc:var(--fam-aqua);--fb:var(--fam-aqua-bg)}.f-leather{--fc:var(--fam-leather);--fb:var(--fam-leather-bg)}.f-green{--fc:var(--fam-green);--fb:var(--fam-green-bg)}
+.tier{font-size:14px;margin:4px 0}.tier b{display:inline-block;width:3.8em;color:var(--mute);font:500 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase}
+.tag{display:inline-flex;align-items:center;font:500 11px/1 var(--font-ui);padding:5px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--mute);white-space:nowrap}
+.tag.love{background:var(--accent-soft);color:var(--love);border-color:transparent}
+.tag.dis{background:var(--danger-bg);color:var(--danger);border-color:transparent}
+.tag.want{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.occ{display:inline-flex;align-items:center;font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink);margin:2px 4px 2px 0}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:var(--bw-hair) solid var(--line)}
+.pair:last-child{border-bottom:0}
+.ratio{font:500 15px var(--font-mono);color:var(--accent);white-space:nowrap}
+.score{height:4px;border-radius:2px;background:var(--line);width:90px;overflow:hidden;display:block}.score i{display:block;height:100%;background:var(--accent)}
+.verdict{font:400 32px/1.1 var(--font-display);margin:6px 0}
+.v-buy{color:var(--buy)}.v-maybe{color:var(--maybe)}.v-skip{color:var(--skip)}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line-strong);border-radius:var(--r-card)}
+.confirm{background:var(--danger-bg);color:var(--danger);border-radius:12px;padding:12px;margin-top:12px}
+.confirm .row{margin-top:10px}
+.list{display:flex;flex-direction:column}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border:0;border-bottom:var(--bw-hair) solid var(--line);background:none;color:inherit;font:inherit;text-align:left;width:100%;cursor:pointer}
+div.lrow{cursor:default}div.lrow[data-b]{cursor:pointer}
+.lrow:last-child{border-bottom:0}
+.lrow .lt{display:flex;flex-direction:column;gap:3px}
+.lrow .nm{font-size:17px}
+.lrow .score{margin-top:6px}
+.th{width:48px;height:62px;flex:none;display:block;border:0;background:none;padding:0;cursor:pointer}
+.duo{display:flex;width:76px;height:62px}.duo .bot{width:38px}
+.rbars{display:inline-flex;align-items:flex-end;gap:6px;padding:0 2px}
+.rb{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rb i{display:block;width:7px;border-radius:4px;background:var(--accent)}
+.rb b{font:500 11px/1 var(--font-mono);color:var(--ink)}
+.rc{font:500 13px/1 var(--font-mono);color:var(--mute);align-self:center;margin-bottom:12px}
+:root[data-theme="light"] .rb:last-child i{background:var(--fam-sweet)}
+
+/* bottle images */
+.bot{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
+.bot img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block}
+.bot.cut img{filter:var(--bottle-shadow-sm)}
+.bot.lg.cut img{filter:var(--bottle-shadow)}
+.bot.well{border-radius:12px;background:var(--surface-3);overflow:hidden;align-items:center}
+.bot.well img{object-position:center}
+.bot .sil{height:100%;width:auto;max-width:100%;color:var(--mute);opacity:.55;display:block}
+.bot.well .sil,.bot.cut .sil{display:none}
+.bot.broken img{display:none}.bot.broken .sil{display:block}
+.bot.broken{background:none}
+.bot.silb::after,.bot.cut::after{content:"";position:absolute;left:18%;right:18%;bottom:-4px;height:10px;border-radius:50%;background:radial-gradient(ellipse at center,var(--contact),transparent 70%);z-index:-1}
+.wantimg{opacity:.55}
+
+/* today */
+.hero{position:relative;overflow:hidden;margin:0 -18px 14px;padding:22px 18px 24px;min-height:330px;background:var(--stage);border-top:var(--bw-hair) solid var(--line);border-bottom:var(--bw-hair) solid var(--line)}
+:root[data-theme="light"] .hero{margin:0 0 14px;border:0;border-radius:22px;background:var(--surface);box-shadow:var(--shadow-card);padding:12px 16px 20px}
+.hero .tmode{margin:0 0 16px}
+.htxt{position:relative;z-index:2;max-width:58%}
+.hhouse{margin-top:14px}
+.hname{display:block;background:none;border:0;padding:0;margin:6px 0 0;color:inherit;text-align:left;font:400 31px/1.05 var(--font-display);cursor:pointer}
+.hnotes{color:var(--mute);font-size:14px;line-height:1.5;margin:12px 0 0}
+.hwx{margin-top:14px}
+.hart{position:absolute;right:6px;bottom:18px;width:42%;height:250px;border:0;background:none;padding:0;cursor:pointer;z-index:1}
+:root[data-theme="light"] .hart{bottom:20px;height:230px}
+.paircard .phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.paircard .sect-h{margin:0 0 12px}
+.prow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center}
+.prow .th{width:56px;height:76px}
+.prow .nm{font-size:22px;font-weight:400}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{position:relative;margin:0;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.mini .nm{font-size:18px}
+.mini .mth{position:absolute;right:10px;bottom:10px;width:34px;height:50px}
+.mini.has-th{padding-right:52px}
+.alink{display:block;background:none;border:0;padding:4px 0;min-height:32px;color:inherit;text-align:left;font:500 16px/1.2 var(--font-display);cursor:pointer}
+.days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px 14px;padding:4px 18px 8px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 100px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;cursor:pointer;box-shadow:var(--shadow-card)}
+:root[data-theme="light"] .day{border-color:transparent}
+.day .dth{width:40px;height:56px;display:block}
+.day .dn{font:500 14px/1.15 var(--font-display);text-align:center}
+.tlink{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:none}
+
+/* shelf */
+.shelfctl{display:grid;grid-template-columns:1fr 1fr;gap:10px 10px;grid-template-areas:"w ." "s s" "f f";margin-bottom:12px}
+:root[data-theme="light"] .shelfctl{grid-template-areas:"s s" "w f"}
+.shelfctl .seg{margin:0}
+.shelfctl #who{grid-area:w}.shelfctl .search{grid-area:s}.shelfctl .fsseg{grid-area:f}
+.famrow{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 14px;padding:2px 18px;scrollbar-width:none}
+.famrow::-webkit-scrollbar{display:none}
+.famrow button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font:500 13px var(--font-ui);display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.famrow button.on{background:var(--seg-on);color:var(--ink);border-color:var(--line-strong)}
+:root[data-theme="light"] .famrow button{border-color:var(--line-strong)}
+:root[data-theme="light"] .famrow button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.bcard .idx{position:absolute;left:12px;top:10px;font:400 11px var(--font-mono);color:var(--faint);z-index:2}
+.bcard .heart{position:absolute;right:11px;top:9px;color:var(--love);z-index:2;width:18px;height:18px}
+.bcard .heart svg{width:18px;height:18px;fill:currentColor}
+.bcard .stage{display:flex;justify-content:center;align-items:flex-end;height:160px;padding:22px 0 14px;background:var(--stage);border-bottom:var(--bw-hair) solid var(--line)}
+.bcard .stage .bot{height:124px;width:70%}
+.bcard .meta{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
+.bcard .nm{font-size:18px}
+.bcard .famline{display:flex;align-items:center;gap:7px;font:500 9.5px/1.3 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.bcard .famline .dot{background:var(--fc)}
+.bcard .hsn,.bcard .rate,.bcard .laybtn{display:none}
+.bcard .wtag{position:absolute;right:10px;top:10px;z-index:2}
+.bcard.want .stage .bot{opacity:.55}
+:root[data-theme="light"] .cards{grid-template-columns:1fr;gap:10px}
+:root[data-theme="light"] .bcard{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px 10px 10px;min-height:92px;border:0;border-radius:18px;box-shadow:var(--shadow-card)}
+:root[data-theme="light"] .bcard .idx,:root[data-theme="light"] .bcard .heart,:root[data-theme="light"] .bcard .famline{display:none}
+:root[data-theme="light"] .bcard .stage{height:84px;width:76px;padding:8px 6px;border:0;border-radius:12px;background:var(--surface-3)}
+:root[data-theme="light"] .bcard .stage .bot{height:66px;width:100%}
+:root[data-theme="light"] .bcard .meta{padding:0;gap:4px}
+:root[data-theme="light"] .bcard .nm{font-size:20px;font-weight:400}
+:root[data-theme="light"] .bcard .hsn{display:block;font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-theme="light"] .bcard .rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+:root[data-theme="light"] .bcard .laybtn{display:inline-flex}
+:root[data-theme="light"] .bcard .wtag{position:static}
+.stars{color:var(--love);letter-spacing:.08em;font-size:14px}
+.rate .nr{font-size:12.5px;color:var(--faint)}
+.laybtn{min-height:44px;padding:0 14px;border-radius:999px;border:0;background:var(--accent-soft);color:var(--accent);font:600 14px var(--font-ui);align-items:center;gap:6px;cursor:pointer}
+.laybtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+/* layer */
+.baserow{position:relative;display:flex;align-items:center;gap:12px;min-height:76px;padding:8px 14px 8px 8px;border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-card)}
+:root[data-theme="light"] .baserow{border-color:transparent}
+.baserow .bth{width:44px;height:60px;flex:none}
+.baserow .bnm{flex:1;font:400 20px/1.15 var(--font-display)}
+.baserow svg.chev{width:16px;height:16px;stroke:var(--mute);fill:none;stroke-width:1.8;flex:none}
+.baserow select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:0}
+
+/* sheets */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:50;animation:fade .2s ease}
+.sheet,.pick{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:640px;margin:0 auto;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet-bg);border-radius:var(--r-sheet) var(--r-sheet) 0 0;box-shadow:var(--shadow-sheet);padding:8px 18px calc(env(safe-area-inset-bottom,0px) + 28px);animation:up .28s cubic-bezier(.32,.72,0,1)}
+:root[data-theme="dark"] .sheet,:root[data-theme="dark"] .pick{border-top:1px solid var(--line)}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--line-strong);margin:0 auto 10px}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.shead h2{font-size:30px}
+.shx{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.shx span{width:32px;height:32px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center}
+.shx svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.pick .shx{position:absolute;right:10px;top:10px;z-index:3}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sheet,.pick{animation:fade .2s ease}}
+.srow{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 2px;border-bottom:var(--bw-hair) solid var(--line);text-decoration:none;color:inherit;font:500 16px var(--font-ui)}
+.srow:last-child{border-bottom:0}
+.srow>svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.5;flex:none;stroke-linecap:round;stroke-linejoin:round}
+.srow span{flex:1}
+.srow .chev{width:14px;height:14px;stroke:var(--faint);stroke-width:2}
+.srow .seg{margin:0;flex:0 0 150px}
+.sgroup{background:var(--surface);border-radius:var(--r-card);padding:0 14px;border:1px solid var(--line);box-shadow:var(--shadow-card)}
+:root[data-theme="light"] .sgroup{border-color:transparent}
+.dstage{height:250px;margin:-8px -18px 14px;padding:36px 0 22px;background:var(--stage);display:flex;justify-content:center;align-items:flex-end;border-radius:var(--r-sheet) var(--r-sheet) 0 0}
+.dstage .bot{height:200px;width:56%}
+.addph{text-align:center;font-size:12.5px;color:var(--faint);margin:-6px 0 10px}
+.dname{font-size:30px;margin:6px 0 4px}
+.ntab{border-top:var(--bw-hair) solid var(--line);margin-top:6px}
+.ntab .nr{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:var(--bw-hair) solid var(--line);font-size:14.5px;align-items:baseline}
+.memo{font:italic 400 17px/1.45 var(--font-display);margin:12px 0}
+.cform{display:grid;gap:8px;margin-top:10px}
+.abar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+
+/* elements, profile, forms */
+.isles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.isle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:14px 12px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--surface);color:inherit;text-align:left;cursor:pointer;box-shadow:var(--shadow-card)}
+:root[data-theme="light"] .isle{border-color:transparent}
+.isle .dot{width:9px;height:9px}
+.isle .nm{font:500 16px/1.15 var(--font-display);margin-top:auto}
+.isle .ct{font-size:12px;color:var(--mute)}
+.isle.empty-isle{opacity:.6}.isle.empty-isle .ct{color:var(--danger)}
+.el-head{display:flex;align-items:center;gap:16px;margin:8px 0 12px}
+.el-head .bigdot{width:56px;height:56px;border-radius:50%;background:var(--fc);flex:none;box-shadow:0 0 0 8px var(--fb)}
+.el-head .title{margin:2px 0 0}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:6px 14px 14px;margin:0 0 16px;box-shadow:var(--shadow-card)}
+:root[data-theme="light"] .group{border-color:transparent}
+.group>label:first-child,.group>.lbl:first-child{margin-top:8px}
+.glbl{font:500 10.5px/1.3 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:22px 4px 8px}
+:root[data-theme="light"] .glbl{font:600 13px var(--font-ui);letter-spacing:0;text-transform:none}
+.fampills{display:flex;flex-wrap:wrap;gap:8px}
+.fampills .ftag{min-height:36px;padding:0 12px;cursor:pointer;background:none;color:var(--mute);border:1px solid var(--line-strong);font-size:13px}
+.fampills .ftag.on{background:var(--fb);color:var(--fc);border-color:transparent}
+.fprev{width:120px;height:150px;margin:4px 0 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fprev .bot{height:130px}
+.fprev .note{margin:0;font-size:12px}
+.chk{color:var(--accent)}
+details.card summary{cursor:pointer;font-weight:600;min-height:28px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"›";color:var(--faint);font-size:20px;transition:transform .2s}
+details.card[open] summary::after{transform:rotate(90deg)}
+.lvl .verdict{color:var(--accent)}
+.lvl .score{width:100%;height:6px;border-radius:3px}
+.rule{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0;padding:6px 0;border-bottom:var(--bw-hair) solid var(--line)}
+</style>
 </head>
 <body>
-<header class="band hero"><div class="wrap">
-<div class="row" style="justify-content:space-between;align-items:flex-end"><h1 id="htitle">Your shelf</h1><div class="row" id="who" role="radiogroup" aria-label="Whose collection" style="gap:6px"><button class="b p" data-w="me" aria-pressed="true">Mine</button><button class="b" data-w="wife" aria-pressed="false">My wife's</button></div></div>
-<p id="sum">Loading your collection…</p>
-<div class="rackscroll" id="rackscroll"><div class="cab" id="rack"></div></div><p class="note" id="scrollhint" hidden style="margin:6px 0 0">Swipe the shelf to see the rest of your collection.</p>
-<div class="pick" id="pick" hidden></div>
-<div class="legend"><span>Tap a bottle to see what it layers with and when to wear it.</span><span>Faint dashed bottles are on your want list.</span></div>
-</div></header>
+<div id="legacy" hidden><div class="rackscroll" id="rackscroll"><div class="cab" id="rack"></div></div><p class="note" id="scrollhint" hidden>Swipe the shelf to see the rest of your collection.</p></div>
 
-<nav class="band tabs" style="padding-block:12px"><div class="wrap row" style="gap:8px">
-<a href="#today" data-t="today">Today</a><a href="#learn" data-t="learn">Elements</a><a href="#shelf" data-t="shelf">Shelf</a><a href="#layer" data-t="layer">Layer</a><a href="#profile" data-t="profile">Profile</a><a href="#discover" data-t="discover">Discover</a><a href="#check" data-t="check">Store &amp; check</a><a href="#add" data-t="add">Add bottle</a><a href="#settings" data-t="settings">Settings</a>
-</div></nav>
+<main>
+<button class="back" id="backrow" type="button" hidden>‹ Back</button>
 
-<main class="band"><div class="wrap">
 <section id="v-today">
-<div class="two">
-<div>
-<h2 style="font-size:28px">Wear today</h2>
-<p class="note">Picks from bottles you own, weighted by temperature, season and the notes you like.</p>
-<label for="city">Where</label>
-<div class="row"><input id="city" value="" placeholder="City, state" style="flex:1 1 200px;width:auto"><button class="b" id="wx">Get weather</button></div>
-<label for="temp">High today (°F)</label>
-<div class="row"><input id="temp" type="number" inputmode="numeric" value="60" style="flex:0 1 120px;width:auto"><select id="when" style="flex:1 1 160px;width:auto"><option value="day">Daytime</option><option value="night">Evening</option><option value="close">Close range</option><option value="gym">Gym</option></select></div>
-<p class="note" id="wxst"></p>
-</div>
+<header class="top"><div class="tl"><div class="brand">Scent Shelf</div><div class="mast" id="mast">Chris's <i>collection</i></div></div>
+<div class="acts"><button class="wpill" id="wxpill" type="button" aria-label="Weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 10.5 3.75 3.75 0 0 0 7 18z"/></svg><span id="wxpilltx">60° · cool</span></button><button class="cbtn" type="button" data-psheet aria-label="Open menu"><span>C</span></button></div></header>
+<p class="eyebrow" id="tdate" style="margin:6px 0 8px"></p>
+<h1 class="title" id="ttitle">Wear <i>today</i></h1>
+<div class="seg" data-bind="when" role="group" aria-label="When"><button type="button" data-v="day">Day</button><button type="button" data-v="night">Night</button><button type="button" data-v="close">Close</button><button type="button" data-v="gym">Gym</button></div>
+<select id="when" class="vh" tabindex="-1" aria-hidden="true"><option value="day">Daytime</option><option value="night">Evening</option><option value="close">Close range</option><option value="gym">Gym</option></select>
 <div id="today"><div class="empty">Loading…</div></div>
-</div>
-<div id="week" style="margin-top:26px"></div>
+<div id="week"></div>
 </section>
-
-<section id="v-profile" hidden>
-<div class="two">
-<div>
-<h2 style="font-size:28px">Your scent profile</h2>
-<p id="arch" style="font-size:18px;max-width:60ch"></p>
-<h3 style="font-size:18px;margin-top:16px">You like</h3><div class="chips" id="plikes"></div>
-<h3 style="font-size:18px;margin-top:12px">You steer away from</h3><div class="chips" id="pavoid"></div>
-<h3 style="font-size:18px;margin-top:12px">Your buying rules</h3><div id="prules"></div>
-<form id="pf" class="row" style="margin-top:12px"><select id="pk" style="flex:0 1 150px;width:auto"><option value="likes">I like</option><option value="avoids">I avoid</option><option value="rules">Rule</option></select><input id="pv" placeholder="e.g. vetiver" style="flex:1 1 160px;width:auto"><button class="b" type="submit">Add</button></form>
-<p class="note">Tap a chip to remove it. Ratings on your bottles also feed this.</p>
-<div id="taste"></div>
-</div>
-<div>
-<h2 style="font-size:28px">Collector path</h2>
-<div id="level"></div>
-<h3 style="font-size:18px;margin-top:18px">Compliment leaders</h3><div id="cboard"></div>
-<h3 style="font-size:18px;margin-top:18px">DNA map</h3><p class="note">Which famous originals your bottles are built after. Only lists ones a retailer or the brand states.</p><button class="b" id="dnago">Find DNA for my bottles</button><p class="note" id="dnast"></p><div id="dna"></div>
-<h3 style="font-size:18px;margin-top:18px">Lessons</h3>
-<div id="lessons"></div>
-</div>
-</div>
-</section>
-
-<section id="v-discover" hidden>
-<div class="card" style="margin-bottom:26px">
-<h2 style="font-size:28px">Start from a bottle you love</h2>
-<p class="note">Type any fragrance. You get where to buy it, what smells like it, what on your shelf layers with it, and what you'll love next.</p>
-<div class="row" style="margin-top:10px"><input id="lv" placeholder="e.g. Dior Sauvage Elixir" style="flex:1 1 220px;width:auto"><button class="b p" id="lvgo">Go</button></div>
-<p class="note" id="lvst"></p>
-<div id="lvres"></div>
-</div>
-<h2 style="font-size:28px">Discover</h2>
-<p class="note">Search inside what you already love, step outside it on purpose, or fill the elements you're missing.</p>
-<div class="row" role="radiogroup" id="modes" style="margin:12px 0">
-<button class="b p" data-m="in" aria-pressed="true">In my realm</button><button class="b" data-m="out" aria-pressed="false">Outside my realm</button><button class="b" data-m="gap" aria-pressed="false">Fill my gaps</button>
-</div>
-<p class="note" id="modehelp"></p>
-<div class="row"><input id="dq" placeholder="Optional: what are you in the mood for? e.g. date night, smoky, under $40" style="flex:1 1 260px;width:auto"></div>
-<div class="row" style="margin:10px 0"><select id="store" style="flex:1 1 160px;width:auto"><option>Burlington</option><option>TJ Maxx or Marshalls</option><option>Ross</option><option>Perfumania</option><option>Any store</option><option>Online decants</option></select><select id="budget" style="flex:1 1 120px;width:auto"><option value="40">Under $40</option><option value="55" selected>Under $55</option><option value="90">Under $90</option><option value="250">Niche, any price</option></select><button class="b p" id="disc">Search</button></div>
-<p class="note" id="discst"></p>
-<div class="grid" id="discres"></div>
-</section>
-
-<section id="v-learn" hidden><h2 style="font-size:28px">Scent elements</h2><p class="note">Each island is one element. Tap it to learn what it smells like and where it lives in your bottles.</p><div class="world"><div class="isles" id="isles"></div></div></section>
-
-<section id="v-element" hidden><div id="elbox"></div></section>
 
 <section id="v-shelf" hidden>
-<div class="tools">
-<input id="q" placeholder="Search name or note" style="flex:1 1 220px;width:auto">
-<select id="fs" style="flex:0 1 180px;width:auto"><option value="owned">Owned</option><option value="want">Want list</option><option value="all">Everything</option></select>
+<header class="top"><div class="tl"><div class="brand" id="shcount">&nbsp;</div><h1 class="title" id="htitle" style="margin:0"><span class="dk-only">The</span><span class="lt-only">My</span> <i>Shelf</i></h1></div>
+<div class="acts"><button class="cbtn" type="button" data-psheet aria-label="Open menu"><span>C</span></button><a class="plus" href="#add" data-plus aria-label="Add a bottle"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></a></div></header>
+<p class="sum" id="sum">Loading your collection…</p>
+<div class="shelfctl">
+<div class="seg" id="who" role="radiogroup" aria-label="Whose collection"><button type="button" class="p" data-w="me" aria-pressed="true">Mine</button><button type="button" data-w="wife" aria-pressed="false">Wife's</button></div>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" placeholder="Search bottles or notes" aria-label="Search bottles or notes" autocomplete="off"></label>
+<div class="seg fsseg" data-bind="fs" role="group" aria-label="Show"><button type="button" data-v="owned">Owned</button><button type="button" data-v="want">Want<span class="dk-only">&nbsp;list</span></button><button type="button" data-v="all">All</button></div>
 </div>
-<div class="grid" id="cards"></div>
+<select id="fs" class="vh" tabindex="-1" aria-hidden="true"><option value="owned">Owned</option><option value="want">Want list</option><option value="all">Everything</option></select>
+<div class="famrow" id="famrow" role="group" aria-label="Family filter"></div>
+<div class="cards" id="cards"></div>
 </section>
 
 <section id="v-layer" hidden>
-<div class="two">
-<div>
-<h2 style="font-size:28px">Build a layer</h2>
-<label for="base">Start with</label><select id="base"></select>
-<label for="occ">Occasion</label>
-<select id="occ"><option value="">Any</option><option value="day">Daytime or warm</option><option value="night">Cold evening</option><option value="close">Close range (church, office)</option></select>
+<header class="top"><div class="tl"><div class="brand">Layering</div><h1 class="title" style="margin:0">Build a <i>layer</i></h1></div>
+<div class="acts"><button class="cbtn" type="button" data-psheet aria-label="Open menu"><span>C</span></button></div></header>
+<div class="lbl">Start with</div>
+<div class="baserow"><span class="bth" id="basethumb"></span><span class="bnm" id="basename">Choose a bottle</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg><select id="base" aria-label="Start with"></select></div>
+<div class="lbl">Occasion</div>
+<div class="seg" data-bind="occ" role="group" aria-label="Occasion"><button type="button" data-v="">Any</button><button type="button" data-v="day">Day</button><button type="button" data-v="night">Night</button><button type="button" data-v="close">Close</button></div>
+<select id="occ" class="vh" tabindex="-1" aria-hidden="true"><option value="">Any</option><option value="day">Daytime or warm</option><option value="night">Cold evening</option><option value="close">Close range (church, office)</option></select>
 <p class="note">Ratio reads as sprays of your pick : sprays of the partner. Suggestions favor a sweet scent balanced by a dry or fresh one, and avoid stacking two sweet bases.</p>
-</div>
-<div><h3 style="font-size:20px;margin-bottom:6px">Your tested pairs</h3><div id="saved"></div></div>
-</div>
-<h3 style="font-size:20px;margin:24px 0 4px">Suggested from your notes</h3>
-<div id="sugg"></div>
+<h2 class="sect-h">Your tested pairs</h2>
+<div class="card" style="padding:4px 16px"><div id="saved" class="list"></div></div>
+<h2 class="sect-h">Suggested from your notes</h2>
+<div class="card" style="padding:4px 16px"><div id="sugg" class="list"></div></div>
 </section>
 
+<div id="storehead" hidden>
+<header class="top"><div class="tl"><div class="brand">Store mode · Discover</div><h1 class="title" style="margin:0">The <i>Store</i></h1></div>
+<div class="acts"><button class="cbtn" type="button" data-psheet aria-label="Open menu"><span>C</span></button><a class="plus" href="#add" data-plus aria-label="Add a bottle"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></a></div></header>
+<div class="seg" id="storeseg" role="tablist" aria-label="Store or Discover"><button type="button" role="tab" data-s="check">Store</button><button type="button" role="tab" data-s="discover">Discover</button></div>
+</div>
+
 <section id="v-check" hidden>
-<div class="card" style="margin-bottom:24px"><h2 style="font-size:28px">Store mode</h2><p class="note">At the store, snap the shelf. It reads the bottles it can, then gives each a buy, maybe or skip against your shelf, including a duplicate alarm.</p>
-<div class="row" style="margin-top:8px"><input id="smfile" type="file" accept="image/*" capture="environment" style="flex:1 1 200px;width:auto"><button class="b p" id="smgo">Read the shelf</button></div><p class="note" id="smst"></p><div class="grid" id="smres"></div></div>
-<div class="two">
-<div>
-<h2 style="font-size:28px">Check before you buy</h2>
+<div class="card"><h2>Store <i>mode</i></h2><p class="note">At the store, snap the shelf. It reads the bottles it can, then gives each a buy, maybe or skip against your shelf, including a duplicate alarm.</p>
+<input id="smfile" class="vh" type="file" accept="image/*" capture="environment">
+<div class="row" style="margin-top:12px"><label class="b" for="smfile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a shelf photo</label><button class="b p" id="smgo">Read the shelf</button></div>
+<p class="note" id="smname"></p><p class="note" id="smst"></p><div class="grid" id="smres"></div></div>
+<div class="card" id="checkcard">
+<h2>Check before you <i>buy</i></h2>
 <p class="note">Type a bottle name and look up its notes, or paste the notes yourself. Runs your four checks: gap, base, overlap and source agreement.</p>
 <label for="cn">Bottle</label>
-<div class="row"><input id="cn" placeholder="e.g. Rasasi Hawas Nautilus" style="flex:1 1 200px;width:auto"><button class="b" id="look">Look up notes</button></div>
+<div class="row"><input id="cn" placeholder="e.g. Rasasi Hawas Nautilus"><button class="b" id="look">Look up notes</button></div>
 <p class="note" id="lookst"></p>
 <label for="ct">Top notes</label><input id="ct">
 <label for="ch">Heart notes</label><input id="ch">
 <label for="cb">Base notes</label><input id="cb">
-<div class="row" style="margin-top:14px"><button class="b p" id="run">Run checks</button></div>
+<div class="row" style="margin-top:14px"><button class="b p wide" id="run">Run checks</button></div>
 </div>
 <div id="res"><div class="empty">Results show here: buy, maybe or skip, with the reason.</div></div>
+</section>
+
+<section id="v-discover" hidden>
+<div class="card">
+<h2>Start from a bottle you <i>love</i></h2>
+<p class="note">Type any fragrance. You get where to buy it, what smells like it, what on your shelf layers with it, and what you'll love next.</p>
+<div class="row" style="margin-top:10px"><input id="lv" placeholder="e.g. Dior Sauvage Elixir"><button class="b p" id="lvgo">Go</button></div>
+<p class="note" id="lvst"></p>
+<div id="lvres"></div>
 </div>
+<h2 class="sect-h">Discover</h2>
+<p class="note">Search inside what you already love, step outside it on purpose, or fill the elements you're missing.</p>
+<div class="seg" role="radiogroup" id="modes" style="margin-top:12px">
+<button type="button" class="p" data-m="in" aria-pressed="true">In my realm</button><button type="button" data-m="out" aria-pressed="false">Outside my realm</button><button type="button" data-m="gap" aria-pressed="false">Fill my gaps</button>
+</div>
+<p class="note" id="modehelp"></p>
+<div class="group">
+<label for="dq">Mood (optional)</label><input id="dq" placeholder="Date night, smoky, under $40">
+<label for="store">Store</label><select id="store"><option>Burlington</option><option>TJ Maxx or Marshalls</option><option>Ross</option><option>Perfumania</option><option>Any store</option><option>Online decants</option></select>
+<label for="budget">Budget</label><select id="budget"><option value="40">Under $40</option><option value="55" selected>Under $55</option><option value="90">Under $90</option><option value="250">Niche, any price</option></select>
+</div>
+<button class="b p wide big" id="disc">Search</button>
+<p class="note" id="discst"></p>
+<div class="grid" id="discres"></div>
+</section>
+
+<section id="v-learn" hidden>
+<h1 class="title">Scent <i>elements</i></h1>
+<p class="note">Each element is one scent family. Tap it to learn what it smells like and where it lives in your bottles.</p>
+<div class="isles" id="isles"></div>
+</section>
+
+<section id="v-element" hidden><div id="elbox"></div></section>
+
+<section id="v-profile" hidden>
+<h1 class="title">Your <i>profile</i></h1>
+<p id="arch" class="lede"></p>
+<div class="card">
+<h3>You like</h3><div class="chips" id="plikes"></div>
+<h3 style="margin-top:14px">You steer away from</h3><div class="chips" id="pavoid"></div>
+<h3 style="margin-top:14px">Your buying rules</h3><div id="prules"></div>
+<form id="pf" class="row" style="margin-top:14px"><select id="pk" style="flex:0 1 130px;width:auto" aria-label="Type"><option value="likes">I like</option><option value="avoids">I avoid</option><option value="rules">Rule</option></select><input id="pv" placeholder="e.g. vetiver" aria-label="Note or rule" style="flex:1 1 140px;width:auto"><button class="b" type="submit">Add</button></form>
+<p class="note">Tap a chip to remove it. Ratings on your bottles also feed this.</p>
+</div>
+<div id="taste"></div>
+<h1 class="title" style="margin-top:30px">Collector <i>path</i></h1>
+<div id="level" class="lvl"></div>
+<h3 class="sect-h">Compliment leaders</h3><div class="card" style="padding:4px 16px"><div id="cboard"></div></div>
+<h3 class="sect-h">DNA map</h3><p class="note">Which famous originals your bottles are built after. Only lists ones a retailer or the brand states.</p><button class="b" id="dnago">Find DNA for my bottles</button><p class="note" id="dnast"></p><div id="dna"></div>
+<h3 class="sect-h">Lessons</h3>
+<div id="lessons"></div>
 </section>
 
 <section id="v-add" hidden>
-<div class="two">
 <form id="f">
-<h2 style="font-size:28px" id="ftitle">Add a bottle</h2>
+<h1 class="title" id="ftitle">Add a bottle</h1>
 <input type="hidden" id="fid">
-<label for="fn">Name</label><div class="row"><input id="fn" required enterkeyhint="search" placeholder="e.g. Amber Oud Gold Edition" style="flex:1 1 200px;width:auto"><button class="b p" type="button" id="ffill">Fill from name</button></div><p class="note" id="ffst">Type the name and tap Fill. It looks up the house, notes, families and what it is inspired by.</p>
+<div class="group">
+<label for="fn">Name</label><div class="row"><input id="fn" required enterkeyhint="search" placeholder="e.g. Amber Oud Gold Edition"><button class="b p" type="button" id="ffill">Fill from name</button></div><p class="note" id="ffst">Type the name and tap Fill. It looks up the house, notes, families and what it is inspired by.</p>
 <label for="fh">House</label><input id="fh">
+</div>
+<div class="group">
 <label for="ft">Top notes</label><input id="ft" placeholder="comma separated">
 <label for="fhe">Heart notes</label><input id="fhe">
 <label for="fb">Base notes</label><input id="fb">
-<div class="two" style="gap:12px">
-<div><label for="fwho">Whose bottle</label><select id="fwho"><option value="me">Mine</option><option value="wife">My wife's</option></select></div>
-<div><label for="fst">Status</label><select id="fst"><option value="owned">Owned</option><option value="want">Want</option></select></div>
-<div><label for="fr">How you feel</label><select id="fr"><option value="">Not sure yet</option><option value="love">Love it</option><option value="ok">It's fine</option><option value="dislike">Don't like it</option></select></div>
 </div>
-<label for="fl">Family (auto from notes if left alone)</label><select id="fl" multiple size="5"></select>
-<label for="fp">Photo of your bottle (optional)</label><input id="fp" type="file" accept="image/*"><p class="note" id="fpst">A photo on a plain background works best. Or send me photos in chat and I'll cut them out for you.</p>
+<div class="group">
+<div class="lbl">Whose bottle</div>
+<div class="seg" data-bind="fwho" role="group" aria-label="Whose bottle"><button type="button" data-v="me">Mine</button><button type="button" data-v="wife">Wife's</button></div>
+<select id="fwho" class="vh" tabindex="-1" aria-hidden="true"><option value="me">Mine</option><option value="wife">My wife's</option></select>
+<div class="lbl">Status</div>
+<div class="seg" data-bind="fst" role="group" aria-label="Status"><button type="button" data-v="owned">Owned</button><button type="button" data-v="want">Want list</button></div>
+<select id="fst" class="vh" tabindex="-1" aria-hidden="true"><option value="owned">Owned</option><option value="want">Want</option></select>
+<div class="lbl">How you feel</div>
+<div class="seg" data-bind="fr" role="group" aria-label="How you feel" style="margin:0"><button type="button" data-v="">Not sure</button><button type="button" data-v="love">Love it</button><button type="button" data-v="ok">Fine</button><button type="button" data-v="dislike">Not for me</button></div>
+<select id="fr" class="vh" tabindex="-1" aria-hidden="true"><option value="">Not sure yet</option><option value="love">Love it</option><option value="ok">It's fine</option><option value="dislike">Don't like it</option></select>
+</div>
+<div class="group">
+<div class="lbl">Family (auto from notes if left alone)</div>
+<div class="fampills" id="flpills" role="group" aria-label="Family"></div>
+<select id="fl" multiple class="vh" tabindex="-1" aria-hidden="true"></select>
+</div>
+<div class="group">
+<label for="fp">Photo of your bottle (optional)</label>
+<div class="fprev" id="fprev"></div>
+<input id="fp" type="file" accept="image/*" class="vh">
+<div class="row"><label class="b" for="fp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Choose photo</label><button type="button" class="b x" id="fprm" hidden>Remove photo</button></div>
+<p class="note" id="fpst">A photo on a plain background works best.</p>
+</div>
+<div class="group">
 <label for="fm">Your notes</label><textarea id="fm" placeholder="Where you wear it, price paid, drydown thoughts"></textarea>
-<div class="row" style="margin-top:14px"><button class="b p" type="submit">Save bottle</button><button class="b" type="button" id="freset">Clear</button></div>
+</div>
+<div class="row"><button class="b p big" type="submit" style="flex:1">Save bottle</button><button class="b big" type="button" id="freset">Clear</button></div>
 <p class="note" id="fmsg"></p>
 </form>
-<div><h3 style="font-size:20px">Tip</h3><p class="note">Use Blind buy check first, then hit "Add to shelf" from the result and the notes carry over. Families decide which island it lands on.</p></div>
-</div>
+<div class="card" style="margin-top:18px"><h3>Tip</h3><p class="note">Run Check before you buy first, then tap Add as owned or Add to want list from the result and the notes carry over.</p></div>
 </section>
 
 <section id="v-settings" hidden>
-<div class="two">
-<div>
-<h2 style="font-size:28px">Settings</h2>
+<h1 class="title"><i>Settings</i></h1>
+<h3 class="glbl">Appearance</h3>
+<div class="group" style="padding:12px 14px"><div class="seg themeseg" role="group" aria-label="Appearance" style="margin:0"><button type="button" data-theme-set="dark">Dark</button><button type="button" data-theme-set="light">Light</button></div></div>
+<h3 class="glbl">Anthropic API key</h3>
+<div class="group">
 <p class="note">Lookups (notes, DNA, Discover, store mode) use your own Anthropic API key. It is stored on this phone only and sent only to Anthropic.</p>
-<label for="akey">Anthropic API key</label>
-<div class="row"><input id="akey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-..." style="flex:1 1 220px;width:auto"><button class="b p" id="akeysave">Save</button></div>
-<div class="row" style="margin-top:8px"><button class="b" id="akeytest">Test key</button><button class="b" id="akeyclear">Remove key</button></div>
+<input id="akey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-..." aria-label="Anthropic API key">
+<div class="row" style="margin-top:10px"><button class="b p" id="akeysave">Save</button><button class="b" id="akeytest">Test key</button><button class="b x" id="akeyclear">Remove key</button></div>
 <p class="note" id="akeyst"></p>
 </div>
-<div>
-<h2 style="font-size:28px">Backup</h2>
+<h3 class="glbl">Backup</h3>
+<div class="group">
 <p class="note">Your collection lives on this phone. Export a backup now and then, and keep it in Files or iCloud Drive.</p>
-<div class="row"><button class="b p" id="bkexp">Export backup</button><label class="b" for="bkimp" style="cursor:pointer">Import backup</label><input id="bkimp" type="file" accept="application/json,.json" hidden></div>
+<div class="row"><button class="b p" id="bkexp">Export backup</button><label class="b" for="bkimp">Import backup</label><input id="bkimp" type="file" accept="application/json,.json" hidden></div>
 <p class="note" id="bkst"></p>
 </div>
-</div>
 </section>
-</div></main>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+<a href="#today" data-t="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><span>Today</span></a>
+<a href="#shelf" data-t="shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M5 9h14M5 15h14"/></svg><span>Shelf</span></a>
+<a href="#layer" data-t="layer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg><span>Layer</span></a>
+<a href="#check" data-t="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Store</span></a>
+</nav>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="sheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="pstitle" hidden>
+<div class="grab" aria-hidden="true"></div>
+<div class="shead"><h2 id="pstitle"><i>Chris</i></h2><button class="shx" type="button" data-close aria-label="Close"><span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span></button></div>
+<div class="sgroup">
+<a class="srow" href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Profile &amp; Collector Path</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none"/></svg></a>
+<a class="srow" href="#learn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Scent Elements &amp; Nose Drills</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none"/></svg></a>
+<a class="srow" href="#add" data-plus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a bottle</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none"/></svg></a>
+<div class="srow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Appearance</span><div class="seg themeseg" role="group" aria-label="Appearance"><button type="button" data-theme-set="dark">Dark</button><button type="button" data-theme-set="light">Light</button></div></div>
+<a class="srow" href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Settings &amp; Backup</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none"/></svg></a>
+</div>
+</div>
+
+<div class="sheet" id="wsheet" role="dialog" aria-modal="true" aria-labelledby="wstitle" hidden>
+<div class="grab" aria-hidden="true"></div>
+<div class="shead"><h2 id="wstitle">Today's <i>weather</i></h2><button class="shx" type="button" data-close aria-label="Close"><span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span></button></div>
+<p class="note">Picks from bottles you own, weighted by temperature, season and the notes you like.</p>
+<label for="city">Where</label>
+<div class="row"><input id="city" value="" placeholder="Kennedale, TX"><button class="b p" id="wx">Get weather</button></div>
+<p class="note" id="wxst"></p>
+<label for="temp">High today °F</label>
+<input id="temp" type="number" inputmode="numeric" value="60" style="max-width:140px">
+</div>
+
+<div class="pick" id="pick" role="dialog" aria-modal="true" aria-label="Bottle details" hidden></div>
 
 <script src="anthropic.js"></script>
 <script src="shim.js"></script>
@@ -296,6 +627,111 @@ const all=b=>[...(b.top||[]),...(b.heart||[]),...(b.base||[])];
 const has=(arr,w)=>arr.some(n=>n.includes(w));
 const sweetBase=b=>(b.base||[]).some(n=>SWEETBASE.some(w=>n.includes(w)));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'bottle';
+
+/* ui: bottle images */
+const BOTTLE_PHOTOS={}; // optional bundled cutouts in assets/bottles/, keyed by bottle id. Empty until files exist.
+const photoSrc=b=>{
+ const u=b&&b.img;
+ if(typeof u==='string'&&(/^(https:\/\/|data:image\/|\/_blob\/|assets\/)/.test(u)))return u;
+ return BOTTLE_PHOTOS[b&&b.id]||'';
+};
+const initials=n=>String(n||'').split(/\s+/).filter(w=>/^[A-Za-z0-9]/.test(w)&&!['de','al','the','of','pour','for','by'].includes(w.toLowerCase())).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'S';
+const sil=b=>`<svg class="sil" viewBox="0 0 60 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="22.5" y="3" width="15" height="14" rx="1.5"/><path d="M25 17v6h10v-6"/><path d="M14 23h32a5 5 0 0 1 5 5v66a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6V28a5 5 0 0 1 5-5z"/><path d="M15.5 31v58" stroke-opacity=".45" stroke-linecap="round"/></g><text x="30" y="67" text-anchor="middle" font-family="'Bodoni Moda',Didot,serif" font-style="italic" font-size="16" fill="currentColor">${esc(initials(b&&b.name))}</text></svg>`;
+function bimg(b,cls=''){
+ const u=photoSrc(b),w=b&&b.status==='want'?' wantimg':'';
+ if(!u)return`<span class="bot silb ${cls}${w}">${sil(b)}</span>`;
+ const well=u.startsWith('data:image/jpeg')||u.startsWith('data:image/jpg');
+ return`<span class="bot ${well?'well':'cut'} ${cls}${w}"><img src="${esc(u)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('broken')">${sil(b)}</span>`;
+}
+const ftag=k=>L[k]?`<span class="ftag f-${k}"><i></i>${esc(L[k].n)}</span>`:'';
+function rbars(r){const m=String(r).match(/(\d+)\s*:\s*(\d+)/),a=m?+m[1]:1,c=m?+m[2]:1,mx=Math.max(a,c,1),h=n=>Math.round(10+16*n/mx);
+ return`<span class="rbars ratio" role="img" aria-label="${a} to ${c} sprays"><span class="rb"><i style="height:${h(a)}px"></i><b>${a}</b></span><span class="rc">:</span><span class="rb"><i style="height:${h(c)}px"></i><b>${c}</b></span></span>`}
+const XICON='<span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>';
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+const RINGS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg>';
+
+/* ui: theme */
+function setTheme(t){
+ t=t==='light'?'light':'dark';document.documentElement.setAttribute('data-theme',t);
+ try{localStorage.setItem('scent-shelf-theme',t)}catch(e){}
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F6F6F4':'#0B0B0C');
+ syncTheme();
+}
+function syncTheme(){const t=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';document.querySelectorAll('[data-theme-set]').forEach(b=>{const on=b.dataset.themeSet===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+syncTheme();
+
+/* ui: sheets */
+const scrim=$('#scrim');let openSheet=null,lastFocus=null;
+function showSheet(el){
+ if(openSheet===el)return;
+ if(openSheet)closeTop(true);
+ lastFocus=document.activeElement;el.hidden=false;el.style.transform='';el.scrollTop=0;scrim.hidden=false;document.body.classList.add('locked');openSheet=el;
+ const f=el.querySelector('[data-close],#unpick');if(f)f.focus({preventScroll:true});
+}
+function hideSheet(el,quiet){
+ if(!el||el.hidden)return;el.hidden=true;el.style.transform='';
+ if(openSheet===el)openSheet=null;
+ if(!openSheet){scrim.hidden=true;document.body.classList.remove('locked')}
+ if(!quiet&&lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
+}
+function closeTop(quiet){if(!openSheet)return;if(openSheet.id==='pick'){pick(null);return}hideSheet(openSheet,quiet)}
+scrim.addEventListener('click',()=>closeTop());
+document.addEventListener('keydown',e=>{
+ if(!openSheet)return;
+ if(e.key==='Escape'){e.preventDefault();closeTop();return}
+ if(e.key==='Tab'){const f=[...openSheet.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden]):not(.vh),select:not(.vh),textarea,[tabindex="0"]')].filter(x=>x.getClientRects().length);if(!f.length)return;
+  const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
+});
+for(const el of [$('#psheet'),$('#wsheet'),$('#pick')]){
+ let y0=null,dy=0;
+ el.addEventListener('touchstart',e=>{y0=el.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+ el.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0)el.style.transform=`translateY(${dy}px)`},{passive:true});
+ el.addEventListener('touchend',()=>{if(y0==null)return;y0=null;if(dy>90){el.style.transform='';closeTop()}else el.style.transform=''},{passive:true});
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-close]')){closeTop();return}
+ if(e.target.closest('[data-psheet]')){showSheet($('#psheet'));return}
+ if(e.target.closest('#wxpill')){showSheet($('#wsheet'));return}
+ const tb=e.target.closest('[data-theme-set]');if(tb){setTheme(tb.dataset.themeSet);return}
+ const plus=e.target.closest('[data-plus]');
+ if(plus){if(openSheet)hideSheet(openSheet,true);if($('#fid').value){e.preventDefault();fillForm(null)}return}
+ const sl=e.target.closest('#psheet a[href]');if(sl){hideSheet($('#psheet'),true);return}
+ const t=e.target.closest('[data-b]');
+ if(t&&!t.closest('#rack')&&!t.closest('form')){const c=e.target.closest('button,a,input,select,textarea,label');if(c&&c!==t&&t.contains(c))return;pick(t.dataset.b)}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-b][role=button]')){e.preventDefault();pick(e.target.dataset.b)}});
+
+/* ui: segmented controls bound to the hidden selects */
+function syncSegs(){
+ document.querySelectorAll('.seg[data-bind]').forEach(s=>{const sel=$('#'+s.dataset.bind);if(!sel)return;s.querySelectorAll('[data-v]').forEach(b=>{const on=b.dataset.v===sel.value;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})});
+ syncFam();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.seg[data-bind] [data-v]');if(!b)return;const sel=$('#'+b.closest('.seg').dataset.bind);if(sel.value!==b.dataset.v){sel.value=b.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}))}syncSegs()});
+['when','fs','occ','fwho','fst','fr'].forEach(id=>$('#'+id).addEventListener('change',syncSegs));
+function syncFam(){const box=$('#flpills');box.innerHTML=[...$('#fl').options].map(o=>`<button type="button" class="ftag f-${o.value}${o.selected?' on':''}" data-fl="${o.value}" aria-pressed="${o.selected}"><i></i>${esc(o.textContent)}</button>`).join('')}
+$('#flpills').addEventListener('click',e=>{const b=e.target.closest('[data-fl]');if(!b)return;const o=[...$('#fl').options].find(x=>x.value===b.dataset.fl);if(o){o.selected=!o.selected;syncFam()}});
+/* family filter row on the Shelf (sets the existing sel filter) */
+$('#famrow').innerHTML=`<button type="button" class="on" data-fam="">All</button>`+LANES.map(l=>`<button type="button" class="f-${l.k}" data-fam="${l.k}"><i class="dot"></i>${esc(l.n)}</button>`).join('');
+$('#famrow').addEventListener('click',e=>{const b=e.target.closest('[data-fam]');if(!b)return;sel=b.dataset.fam||null;$('#famrow').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawCards()});
+/* photo preview in Add / Edit */
+let fpURL=null;
+function fpPreview(){
+ const file=$('#fp').files&&$('#fp').files[0];if(fpURL){URL.revokeObjectURL(fpURL);fpURL=null}
+ let src=$('#f').dataset.img||'';if(file){fpURL=URL.createObjectURL(file);src=fpURL}
+ $('#fprev').innerHTML=src?`<span class="bot well"><img src="${esc(src)}" alt="Bottle photo" onerror="this.parentNode.classList.add('broken')">${sil({name:$('#fn').value})}</span>`:`${bimg({name:$('#fn').value||'Scent Shelf'})}<span class="note">Add photo</span>`;
+ $('#fprm').hidden=!src;
+}
+$('#fp').addEventListener('change',fpPreview);
+$('#fprm').addEventListener('click',()=>{$('#f').dataset.img='';$('#fp').value='';fpPreview()});
+function formUI(){syncSegs();fpPreview()}
+$('#smfile').addEventListener('change',()=>{const f=$('#smfile').files[0];$('#smname').textContent=f?'Photo ready: '+f.name:''});
+let todayMode='layer',lastView=null,segNav=false,navCount=0;
+$('#today').addEventListener('click',e=>{
+ const m=e.target.closest('[data-tm]');if(m){todayMode=m.dataset.tm;drawToday();return}
+ const l=e.target.closest('[data-lay]');if(l){$('#base').value=l.dataset.lay;location.hash='layer';drawLayer()}
+});
+$('#storeseg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;segNav=true;history.replaceState(null,'','#'+b.dataset.s);route()});
+$('#backrow').addEventListener('click',()=>{const to=$('#backrow').dataset.to;if(to)location.hash=to;else if(navCount>0)history.back();else location.hash='today'});
 function autoLanes(b){
  const notes=all(b),sc=LANES.map(l=>{let s=0;for(const n of notes)for(const w of l.w)if(n.includes(w)){s+=(b.base||[]).includes(n)?1.5:1;break}return[l.k,s]});
  sc.sort((a,c)=>c[1]-a[1]);
@@ -305,7 +741,7 @@ function autoLanes(b){
 }
 let compl=[],who='me',allB=[],unsubP=null,prof={likes:[],avoids:[],rules:[]},progress={done:[]},bottles=[],pairs=[],db=null,sel=null,lastCheck=null,toDelete=null;
 
-/* islands */
+/* elements */
 const INFO={
 sweet:{d:'Warm, round and edible. Vanilla, tonka and amber sit low and last longest, giving that cozy, skin-close glow.',learn:['vanilla','tonka','amber','heliotrope'],tip:'Smell your wrist after 3 hours. If it reads like warm cake or resin, that is this element.'},
 spice:{d:'Heat and bite. Cinnamon is sweet heat, cardamom is cool and green, pepper is a dry sparkle up top.',learn:['cinnamon','cardamom','nutmeg','pink pepper'],tip:'Spray paper, smell in the first minute. The tingly, kitchen-cabinet feeling is spice.'},
@@ -316,27 +752,10 @@ woody:{d:'Dry, structural and pencil-like. Cedar is dry shavings, vetiver earthy
 aqua:{d:'Salt air, wet stone and ozone. Usually built from synthetics like calone and ambroxan.',learn:['sea notes','driftwood','ambergris','salt'],tip:'If it smells like beach wind or clean laundry outdoors, it is aquatic.'},
 leather:{d:'Smoke, incense and hide. Olibanum is church incense, tobacco is dried leaf, leather is a smoky, slightly animal edge.',learn:['olibanum','leather','tobacco','labdanum'],tip:'Smell from a few inches away. Smoke reads in the air around you more than on the skin.'},
 green:{d:'Crushed leaves, herbs and pine needles. Thyme, rosemary and mint smell like a garden; petitgrain like orange leaves.',learn:['mint','thyme','sage','petitgrain'],tip:'Green notes smell bitter-fresh, like snapping a stem. Not sweet, not fruity.'}};
-const isle=(k,big)=>{const c=L[k].c,id='g'+k+(big?'b':'');
-const base=`<defs><radialGradient id="${id}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f44"/><stop offset="1" stop-color="#0b0d14"/></linearGradient></defs>
-<ellipse cx="100" cy="150" rx="90" ry="16" fill="url(#${id})"/>
-<path d="M22 104 Q100 92 178 104 L160 122 Q140 160 104 170 Q66 158 44 124 Z" fill="url(#${id}r)"/>
-<path d="M60 128 L72 150 M120 132 L112 158 M90 140 L96 166" stroke="#3a4060" stroke-width="2" fill="none"/>
-<ellipse cx="100" cy="104" rx="78" ry="14" fill="${c}" opacity=".85"/><ellipse cx="96" cy="101" rx="60" ry="8" fill="#fff" opacity=".12"/>`;
-const P={
-woody:`<rect x="62" y="48" width="12" height="56" rx="3" fill="#6b4a2c"/><rect x="62" y="48" width="4" height="56" fill="#8a6440"/><circle cx="68" cy="40" r="22" fill="#3c5a2a"/><circle cx="60" cy="34" r="10" fill="#557a3c"/><g transform="translate(110 82)"><rect x="0" y="0" width="54" height="20" rx="10" fill="#7a5532"/><ellipse cx="54" cy="10" rx="9" ry="10" fill="#c79a62"/><ellipse cx="54" cy="10" rx="5" ry="6" fill="none" stroke="#7a5532" stroke-width="1.5"/><ellipse cx="54" cy="10" rx="2" ry="2.5" fill="#7a5532"/></g>`,
-green:`${[[56,30,1],[100,14,1.3],[142,36,.9]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="56" width="6" height="18" fill="#5a3e26"/><path d="M0 0 L22 34 L10 34 L28 60 L-28 60 L-10 34 L-22 34Z" fill="#1f6b48"/><path d="M0 0 L-22 34 L-10 34 L-28 60 L0 60Z" fill="#2f8a5c"/></g>`).join('')}`,
-leather:`<rect x="96" y="58" width="4" height="44" fill="#b48a5a"/><circle cx="98" cy="57" r="3" fill="#ff8a4c"/><path d="M98 54 C86 40 110 30 96 16 C88 8 104 0 98 -8" stroke="#c9c6d8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/><path d="M104 50 C118 38 96 28 116 14" stroke="#c9c6d8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".35"/><rect x="128" y="80" width="40" height="22" rx="6" fill="#4a3428"/><path d="M128 90 H168" stroke="#6b4c3a" stroke-dasharray="3 3"/>`,
-aqua:`<ellipse cx="100" cy="102" rx="52" ry="8" fill="#5fc4ff" opacity=".7"/><path d="M40 70 q15 -16 30 0 t30 0 t30 0 t30 0" stroke="#8fe3ff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M52 50 q12 -12 24 0 t24 0 t24 0" stroke="#5fc4ff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/><path d="M128 102 q8 -26 24 -40 q-2 22 10 40z" fill="#d8c9a6"/>`,
-citrus:`<circle cx="80" cy="74" r="26" fill="#f0b323"/><circle cx="72" cy="66" r="8" fill="#fff" opacity=".25"/><path d="M80 48 q6 -10 16 -8 q-6 8 -16 8" fill="#4f8a2e"/><g transform="translate(130 88)"><path d="M-22 0 A22 22 0 0 1 22 0Z" fill="#ffe27a"/><path d="M-18 0 A18 18 0 0 1 18 0Z" fill="#ffd23f"/>${[0,30,60,90,120,150,180].map(a=>`<line x1="0" y1="0" x2="${(18*Math.cos(a*Math.PI/180)).toFixed(1)}" y2="${(-18*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#fff6c8" stroke-width="1.5"/>`).join('')}</g>`,
-fruity:`<g transform="translate(72 40)"><ellipse cx="0" cy="34" rx="16" ry="24" fill="#e2a72e"/><path d="M-14 20 L14 48 M14 20 L-14 48 M-16 34 H16" stroke="#b07a18" stroke-width="2"/><path d="M0 10 L-10 -12 L0 -2 L6 -16 L6 0 L16 -8 L4 12Z" fill="#3c8a3a"/></g><circle cx="128" cy="82" r="18" fill="#d6403a"/><circle cx="122" cy="76" r="5" fill="#fff" opacity=".25"/><path d="M128 64 q2 -8 8 -10" stroke="#5a3e26" stroke-width="3" fill="none"/>${[[152,94],[160,86],[146,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#4b2a6b"/>`).join('')}`,
-sweet:`<path d="M70 96 L86 50 L112 44 L126 92 Z" fill="#d9822b"/><path d="M86 50 L112 44 L104 70 Z" fill="#f4b260"/><path d="M70 96 L86 50 L96 74Z" fill="#a8581c"/>${[0,1,2].map(i=>`<path d="M${132+i*8} 100 Q${140+i*8} 70 ${150+i*8} 44" stroke="#3a2416" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}`,
-spice:`${[0,1,2].map(i=>`<g transform="translate(${54+i*14} ${58-i*6}) rotate(-20)"><rect width="56" height="12" rx="6" fill="#8a4a24"/><rect width="56" height="4" rx="2" fill="#b0683a"/></g>`).join('')}<g transform="translate(140 78)">${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="0" cy="-10" rx="5" ry="11" fill="#6b3218" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="#3a1a0c"/></g>`,
-oud:`<path d="M60 100 L66 60 L90 50 L112 62 L118 100 Z" fill="#3a2418"/><path d="M66 60 L90 50 L96 72 Z" fill="#5a3a26"/><path d="M78 84 l10 -6 M92 90 l10 -8" stroke="#1e120c" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<path d="M${130+i*6} 100 q${4+i} -${20+i*4} ${10+i*2} -${30+i*3}" stroke="#d9402a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`).join('')}`};
-return`<svg viewBox="0 -12 200 190" role="img" aria-label="${esc(L[k].n)} island">${base}${P[k]}</svg>`};
 function drawShelf(){
  const own=bottles.filter(b=>b.status==='owned');
  const cnt=k=>own.filter(b=>(b.lanes||[]).includes(k)).length;
- $('#isles').innerHTML=LANES.map(l=>{const c=cnt(l.k);return`<button class="isle${c?'':' empty-isle'}" data-l="${l.k}" aria-label="${esc(l.n)}: ${c} owned">${isle(l.k)}<span class="nm">${esc(l.n)}</span><span class="ct">${c?c+' owned':'not on your shelf'}</span></button>`}).join('');
+ $('#isles').innerHTML=LANES.map(l=>{const c=cnt(l.k);return`<button class="isle f-${l.k}${c?'':' empty-isle'}" data-l="${l.k}" aria-label="${esc(l.n)}: ${c} owned"><i class="dot"></i><span class="nm">${esc(l.n)}</span><span class="ct">${c?c+' owned':'Not on your shelf'}</span></button>`}).join('');
  const gaps=LANES.filter(l=>!cnt(l.k)).map(l=>l.n);
  const top=LANES.map(l=>[l.n,cnt(l.k)]).sort((a,b)=>b[1]-a[1])[0];
  const _x=own.length?`${own.length} bottles across ${LANES.length-gaps.length} of 9 elements. Heaviest: ${top[0]} (${top[1]}). ${gaps.length?'Unexplored: '+gaps.join(', ')+'.':'Every element covered.'}`:'Your shelf is empty on this phone. To bring your collection over, open Settings and tap Import backup. Or add your first bottle.';
@@ -347,31 +766,6 @@ $('#isles').addEventListener('click',e=>{const b=e.target.closest('.isle');if(!b
 const LIGHT={sweet:'#ffb347',oud:'#b07cff',aqua:'#4fb3ff',leather:'#ff7a2e',woody:'#e0b07a',green:'#6fdc8c',citrus:'#ffe066',fruity:'#ff6fa8',spice:'#ff5a4a'};
 const OCC={daily:'Daily wear',special:'Special occasion',date:'Date night with your wife',church:'Church',gym:'Gym',golf:'Golf and outdoors',work:'Work',cold:'Cold evening'};
 const hsh=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
-function bottleSvg(b){
- const h=hsh(b.name),k=(b.lanes||[])[0]||'citrus',liq=L[k]?.c||'#888',sh=h%4,id='b'+h;
- const capC=[['#f3dd9a','#b8913e','#6e5420'],['#4a4a4f','#151517','#000'],['#f2f4f8','#a9afbd','#5b606d'],['#c56a4a','#7a2c1c','#3a120a']][(h>>>3)%4];
- const B=[ // body, shoulderY, neckW
- ['M12 44 Q12 38 18 38 H42 Q48 38 48 44 V118 Q48 124 42 124 H18 Q12 124 12 118Z',38,10],
- ['M30 40 C10 40 6 66 6 86 C6 110 17 124 30 124 C43 124 54 110 54 86 C54 66 50 40 30 40Z',40,10],
- ['M7 66 Q7 56 17 56 H43 Q53 56 53 66 V116 Q53 124 45 124 H15 Q7 124 7 116Z',56,12],
- ['M16 42 H44 L53 56 V110 L44 124 H16 L7 110 V56Z',42,10]][sh];
- const [body,top,nw]=B,cw=sh===2?28:sh===1?20:22,ch=sh===1?20:sh===2?18:24,cx=30-cw/2,cy=top-8-ch;
- return`<svg viewBox="0 0 60 132" aria-hidden="true"><defs>
- <linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${liq}" stop-opacity=".55"/><stop offset="1" stop-color="${liq}" stop-opacity=".95"/></linearGradient>
- <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".12" stop-color="#fff" stop-opacity=".55"/><stop offset=".2" stop-color="#fff" stop-opacity=".08"/><stop offset=".78" stop-color="#fff" stop-opacity=".02"/><stop offset=".9" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
- <linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" stop-color="${capC[2]}"/><stop offset=".25" stop-color="${capC[0]}"/><stop offset=".55" stop-color="${capC[1]}"/><stop offset=".8" stop-color="${capC[0]}"/><stop offset="1" stop-color="${capC[2]}"/></linearGradient>
- <linearGradient id="${id}m" x1="0" x2="1"><stop offset="0" stop-color="#6b6f78"/><stop offset=".35" stop-color="#f4f6fa"/><stop offset=".7" stop-color="#9aa0ab"/><stop offset="1" stop-color="#4b4f57"/></linearGradient>
- <clipPath id="${id}k"><path d="${body}"/></clipPath></defs>
- <ellipse cx="30" cy="127" rx="25" ry="3.5" fill="#000" opacity=".7"/>
- <g clip-path="url(#${id}k)"><rect x="0" y="${top+10}" width="60" height="120" fill="url(#${id}l)"/><ellipse cx="30" cy="${top+10}" rx="26" ry="2.2" fill="#fff" opacity=".35"/><rect x="0" y="114" width="60" height="12" fill="#000" opacity=".28"/><rect x="0" y="113" width="60" height="1.5" fill="#fff" opacity=".35"/></g>
- <path d="${body}" fill="url(#${id}g)" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
- <path d="${body}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3" transform="translate(30 81) scale(.9) translate(-30 -81)"/>
- <rect x="${30-nw/2}" y="${top-9}" width="${nw}" height="10" rx="1.5" fill="url(#${id}m)"/>
- <rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="${sh===1?cw/2:2.5}" fill="url(#${id}c)"/>
- <rect x="${cx}" y="${cy+ch-3}" width="${cw}" height="1.2" fill="#000" opacity=".35"/>
- <text x="30" y="${top+40}" text-anchor="middle" font-size="6.2" font-family="Inter,sans-serif" font-weight="600" fill="#fff" fill-opacity=".9" letter-spacing=".4">${esc(((b.name.split(' ').find(w=>!['amber','oud','al','club','de','nuit','pour','homme','for','men','the','maison'].includes(w.toLowerCase()))||b.name.split(' ')[0]||'').replace(/[()]/g,'')).toUpperCase().slice(0,8))}</text>
- <text x="30" y="${top+48}" text-anchor="middle" font-size="4.2" font-family="Inter,sans-serif" fill="#fff" fill-opacity=".7">${esc((b.house||'').toUpperCase().slice(0,14))}</text></svg>`;
-}
 function occFor(a,b){
  const U=new Set([...(a.lanes||[]),...(b.lanes||[])]),sw=[a,b].filter(sweetBase).length,o=[];
  const fresh=['citrus','aqua','green','fruity'].some(k=>U.has(k));
@@ -385,7 +779,6 @@ function occFor(a,b){
  return[...new Set(o)].slice(0,3);
 }
 let picked=null;
-const bimg=b=>typeof b.img==='string'&&(/^\/_blob\//.test(b.img)||/^https:\/\//.test(b.img))?`<img src="${esc(b.img)}" alt="">`:bottleSvg(b);
 function drawRack(){
  const el=$('#rack'),sc=$('#rackscroll'),phone=innerWidth<560,bw=phone?44:56,gap=6,dv=phone?6:9,hgt=Math.round(bw*2.2+52);
  el.style.setProperty('--bw',bw+'px');el.style.setProperty('--h',hgt+'px');el.style.setProperty('--dv',dv+'px');
@@ -411,22 +804,39 @@ function partners(a){
 }
 function pick(id,scroll=true){
  const a=bottles.find(b=>b.id===id);const rack=$('#rack'),box=$('#pick');
- if(!a){picked=null;rack.classList.remove('picking');box.hidden=true;return}
+ if(!a){picked=null;rack.classList.remove('picking');hideSheet(box);return}
+ if(picked!==id)toDelete=null;
  picked=id;const ps=a.status==='owned'?partners(a):[];const mates=new Set(ps.map(p=>p.b.id));
  rack.classList.add('picking');
  rack.querySelectorAll('.bt').forEach(el=>{el.classList.toggle('on',el.dataset.b===id);el.classList.toggle('mate',mates.has(el.dataset.b))});
- box.hidden=false;
- box.innerHTML=`<div class="row" style="justify-content:space-between"><div><div class="house">${esc(a.house)}${a.status==='want'?' · want list':''}</div><h2 style="font-size:26px">${esc(a.name)}</h2></div><button class="b" id="unpick">Close</button></div>
- <div class="chips">${(a.lanes||[]).map(k=>`<span class="chip" style="background:${L[k].c}">${esc(L[k].n)}</span>`).join('')}</div>
- <p class="note" style="margin:4px 0">${esc([...(a.top||[]).slice(0,3),...(a.base||[]).slice(0,3)].join(', '))}</p>
- ${ps.length?`<h3 style="font-size:17px;margin-top:12px">Layers with</h3>${ps.map(p=>`<div class="pair"><span class="ratio" style="color:var(--deep)">${esc(p.ratio)}</span><div><b>${esc(p.b.name)}</b>${p.tested?' <span class="tag">Tested</span>':''}<div>${p.occ.map(o=>`<span class="occ">${esc(OCC[o]||o)}</span>`).join('')}</div><div class="why">${esc(p.why)}</div></div><span></span></div>`).join('')}<p class="note">Ratio is sprays of ${esc(a.name)} : sprays of the partner.</p>`:a.status==='want'?'<p class="note">Buy it and its layers show up here.</p>':'<p class="note">No strong layering partners yet. Wear it alone.</p>'}
- <p class="note" style="margin-top:6px">Alone it works best for: ${occFor(a,a).map(o=>OCC[o]).join(', ')||'any time'}.</p>
- ${a.status==='owned'?(()=>{const cs=compl.filter(x=>x.bottle===a.id);return`<h3 style="font-size:17px;margin-top:12px">Compliments <span class="tag">${cs.length}</span></h3>${cs.slice(0,4).map(x=>`<p class="note" style="margin:3px 0">${esc(x.date)}: ${esc(x.by||'Someone')}${x.note?', '+esc(x.note):''}${x.layer?' (layered with '+esc(x.layer)+')':''}</p>`).join('')}
- <form class="row" data-cf="${esc(a.id)}" style="margin-top:8px"><input name="by" placeholder="Who? e.g. my wife, coworker" style="flex:1 1 140px;width:auto"><input name="note" placeholder="What they said (optional)" style="flex:2 1 160px;width:auto"><button class="b p" type="submit">Log compliment</button></form>`})():''}`;
- if(scroll)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+ const rt=a.rating==='love'?'<span class="tag love">Love</span>':a.rating==='dislike'?'<span class="tag dis">Not for me</span>':a.rating==='ok'?'<span class="tag">Fine</span>':'';
+ const st=box.hidden?0:box.scrollTop;
+ box.innerHTML=`<div class="grab" aria-hidden="true"></div><button class="shx" id="unpick" type="button" aria-label="Close">${XICON}</button>
+ <div class="dstage">${bimg(a,'lg')}</div>${photoSrc(a)?'':'<p class="addph">Add photo with Edit</p>'}
+ <div class="eyebrow">${esc(a.house)}</div><h2 class="dname">${esc(a.name)}</h2>
+ <div class="chips">${(a.lanes||[]).map(ftag).join('')}${rt}${a.status==='want'?'<span class="tag want">Want list</span>':''}</div>
+ <div class="ntab">${['top','heart','base'].map(t=>`<div class="nr"><span class="eyebrow">${t}</span><span>${esc((a[t]||[]).join(', ')||'Not listed')}</span></div>`).join('')}</div>
+ <h3 class="sect-h">Wears best</h3><div>${occFor(a,a).map(o=>`<span class="occ">${esc(OCC[o])}</span>`).join('')||'<span class="note">Any time</span>'}</div>
+ ${a.memo?`<p class="memo">${esc(a.memo)}</p>`:''}
+ ${ps.length?`<h3 class="sect-h">Layers with</h3><div class="list">${ps.map(p=>`<button type="button" class="lrow" data-b="${esc(p.b.id)}"><span class="th">${bimg(p.b,'sm')}</span><span class="lt"><b class="nm">${esc(p.b.name)}</b>${p.tested?'<span><span class="tag">Tested</span></span>':''}<span>${p.occ.map(o=>`<span class="occ">${esc(OCC[o]||o)}</span>`).join('')}</span><span class="why">${esc(p.why)}</span></span>${rbars(p.ratio)}</button>`).join('')}</div><p class="note">Ratio is sprays of ${esc(a.name)} : sprays of the partner.</p>`:a.status==='want'?'<p class="note">Buy it and its layers show up here.</p>':'<p class="note">No strong layering partners yet. Wear it alone.</p>'}
+ ${a.status==='owned'?(()=>{const cs=compl.filter(x=>x.bottle===a.id);return`<h3 class="sect-h">Compliments <span class="tag num">${cs.length}</span></h3>${cs.slice(0,4).map(x=>`<p class="note" style="margin:3px 0">${esc(x.date)}: ${esc(x.by||'Someone')}${x.note?', '+esc(x.note):''}${x.layer?' (layered with '+esc(x.layer)+')':''}</p>`).join('')}
+ <form class="cform" data-cf="${esc(a.id)}"><input name="by" placeholder="Who? e.g. my wife, coworker" aria-label="Who complimented it"><input name="note" placeholder="What they said (optional)" aria-label="What they said"><button class="b p" type="submit">Log compliment</button></form>`})():''}
+ <div class="abar">${a.status==='owned'?`<button class="b p" type="button" data-wear>Wear today</button><button class="b" type="button" data-lay="${esc(a.id)}">Layer</button>`:`<button class="b p" type="button" data-own="${esc(a.id)}">I bought it</button>`}<button class="b" type="button" data-edit="${esc(a.id)}">Edit</button><button class="b x" type="button" data-del="${esc(a.id)}">Remove</button></div>
+ ${toDelete===a.id?`<div class="confirm">Remove ${esc(a.name)} for good?<div class="row"><button class="b x" type="button" data-del2="${esc(a.id)}">Yes, remove</button><button class="b" type="button" data-cancel>Keep it</button></div></div>`:''}`;
+ showSheet(box);box.scrollTop=st;
 }
 $('#rack').addEventListener('click',e=>{const b=e.target.closest('.bt');if(!b)return;picked===b.dataset.b?pick(null):pick(b.dataset.b)});
-$('#pick').addEventListener('click',e=>{if(e.target.id==='unpick')pick(null)});
+$('#pick').addEventListener('click',async e=>{
+ if(e.target.closest('#unpick')){pick(null);return}
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if('wear' in d){pick(null);location.hash='today'}
+ else if(d.lay){pick(null);$('#base').value=d.lay;location.hash='layer';drawLayer()}
+ else if(d.edit){const b=bottles.find(x=>x.id===d.edit);pick(null);fillForm(b)}
+ else if(d.del){toDelete=d.del;pick(picked,false);setTimeout(()=>{const c=$('#pick .confirm');if(c)c.scrollIntoView({block:'nearest'})},0)}
+ else if('cancel' in d){toDelete=null;pick(picked,false)}
+ else if(d.del2){toDelete=null;pick(null);if(db)await db.collection('bottles').doc(d.del2).delete().catch(err=>alertMsg(err))}
+ else if(d.own){pick(null);if(db)await db.collection('bottles').doc(d.own).update({status:'owned'}).catch(err=>alertMsg(err))}
+});
 $('#pick').addEventListener('submit',async e=>{const f=e.target.closest('form[data-cf]');if(!f)return;e.preventDefault();if(!db)return;
  const d={bottle:f.dataset.cf,who,by:f.elements.by.value.trim(),note:f.elements.note.value.trim(),date:new Date().toLocaleDateString('en-CA'),at:Date.now()};
  try{await db.collection('compliments').add(d);f.reset()}catch(err){alertMsg(err)}});
@@ -439,31 +849,33 @@ function drawElement(k){
  const notes={};for(const b of own)for(const n of all(b))if(l.w.some(w=>n.includes(w)))notes[n]=(notes[n]||0)+1;
  const liked=Object.keys(notes).filter(n=>(T.map[n]||0)>=3);
  const pairs2=own.length>=2?[own[0],own[1]]:null;
- $('#elbox').innerHTML=`<div class="el-head">${isle(k,1)}<div><h2 style="font-size:clamp(30px,5vw,44px)">${esc(l.n)}</h2><p style="max-width:62ch">${esc(I.d)}</p></div></div>
- <div class="two" style="margin-top:20px">
- <div class="card"><h3 style="font-size:18px">Notes to learn</h3><div class="chips">${I.learn.map(n=>`<span class="chip" style="background:${l.c}">${esc(n)}</span>`).join('')}</div><p class="note">${esc(I.tip)}</p>
- ${Object.keys(notes).length?`<h3 style="font-size:18px;margin-top:14px">In your bottles</h3><p>${Object.entries(notes).sort((a,b)=>b[1]-a[1]).map(([n,c])=>esc(n)+(c>1?' ×'+c:'')).join(', ')}</p>`:''}
+ $('#elbox').innerHTML=`<div class="el-head f-${k}"><i class="bigdot" aria-hidden="true"></i><div><div class="eyebrow">Scent element</div><h1 class="title">${esc(l.n).replace(/(\S+)$/,'<i>$1</i>')}</h1></div></div><p class="lede">${esc(I.d)}</p>
+ <div class="card"><h3>Notes to learn</h3><div class="chips">${I.learn.map(n=>`<span class="ftag f-${k}"><i></i>${esc(n)}</span>`).join('')}</div><p class="note">${esc(I.tip)}</p>
+ ${Object.keys(notes).length?`<h3 style="margin-top:14px">In your bottles</h3><p>${Object.entries(notes).sort((a,b)=>b[1]-a[1]).map(([n,c])=>esc(n)+(c>1?' ×'+c:'')).join(', ')}</p>`:''}
  ${liked.length?`<p class="note">You keep loving: ${esc(liked.join(', '))}.</p>`:''}</div>
- <div class="card"><h3 style="font-size:18px">Your bottles here</h3>${own.length?own.map(b=>`<p style="margin:6px 0"><b>${esc(b.name)}</b> <span class="note">${esc(b.house)}</span></p>`).join(''):'<p class="note">None yet. This is a gap.</p>'}
- ${want.length?`<h3 style="font-size:18px;margin-top:14px">On your want list</h3>${want.map(b=>`<p style="margin:6px 0">${esc(b.name)}</p>`).join('')}`:''}
- ${pairs2?`<h3 style="font-size:18px;margin-top:14px">Nose drill</h3><p class="note">One spray of ${esc(pairs2[0].name)} on the left wrist, ${esc(pairs2[1].name)} on the right. Smell both at 1 minute and 1 hour. Name the ${esc(l.n.toLowerCase())} note each shares and what makes them differ.</p>`:''}</div></div>`;
+ <div class="card"><h3>Your bottles here</h3><div class="list">${own.length?own.map(b=>`<div class="lrow" data-b="${esc(b.id)}" role="button" tabindex="0"><span class="th">${bimg(b,'sm')}</span><span class="lt"><b class="nm">${esc(b.name)}</b><span class="house">${esc(b.house)}</span></span><span></span></div>`).join(''):'<p class="note">None yet. This is a gap.</p>'}</div>
+ ${want.length?`<h3 style="margin-top:14px">On your want list</h3>${want.map(b=>`<p style="margin:6px 0">${esc(b.name)}</p>`).join('')}`:''}</div>
+ ${pairs2?`<div class="card"><h3>Nose <i>drill</i></h3><p class="note">One spray of ${esc(pairs2[0].name)} on the left wrist, ${esc(pairs2[1].name)} on the right. Smell both at 1 minute and 1 hour. Name the ${esc(l.n.toLowerCase())} note each shares and what makes them differ.</p></div>`:''}`;
 }
 
 /* cards */
-function card(b){
- const r=b.rating==='love'?'<span class="tag love">Love</span>':b.rating==='dislike'?'<span class="tag dis">Not for me</span>':b.rating==='ok'?'<span class="tag">Fine</span>':'';
- const confirm=toDelete===b.id?`<div class="confirm">Remove ${esc(b.name)} for good? <div class="row" style="margin-top:8px"><button class="b x" data-del2="${esc(b.id)}">Yes, remove</button><button class="b" data-cancel>Keep it</button></div></div>`:'';
- return`<article class="card"><div class="row" style="justify-content:space-between"><h3>${esc(b.name)}</h3>${r}</div>
- <div class="house">${esc(b.house)}${b.status==='want'?' · on want list':''}${sweetBase(b)?' · sweet base':''}</div>
- <div class="chips">${(b.lanes||[]).map(k=>L[k]?`<span class="chip" style="background:${L[k].c}">${esc(L[k].n)}</span>`:'').join('')}</div>
- ${['top','heart','base'].map(t=>(b[t]||[]).length?`<div class="tier"><b>${t[0].toUpperCase()+t.slice(1)}</b>${esc(b[t].join(', '))}</div>`:'').join('')}
- ${b.memo?`<p class="note" style="margin:8px 0 0">${esc(b.memo)}</p>`:''}
- <div class="row" style="margin-top:12px">${b.status==='owned'?`<button class="b" data-lay="${esc(b.id)}">Layer it</button>`:`<button class="b" data-own="${esc(b.id)}">I bought it</button>`}<button class="b" data-edit="${esc(b.id)}">Edit</button><button class="b x" data-del="${esc(b.id)}">Remove</button></div>${confirm}</article>`;
+function card(b,i){
+ const k=(b.lanes||[]).find(x=>L[x]);
+ const stars=b.rating==='love'?'<span class="stars" aria-label="Love">★★★</span>':b.rating==='ok'?'<span class="stars" aria-label="Fine">★★</span>':b.rating==='dislike'?'<span class="nr">Not for me</span>':'<span class="nr">Not rated</span>';
+ const nt=[(b.heart||[])[0]||(b.top||[])[0],(b.base||[])[0]].filter(Boolean).join(', ');
+ return`<article class="bcard${b.status==='want'?' want':''}" data-b="${esc(b.id)}" role="button" tabindex="0" aria-label="${esc(b.name)}${b.status==='want'?', want list':''}">
+ <span class="idx num">${String(i+1).padStart(2,'0')}</span>${b.rating==='love'?`<span class="heart" aria-hidden="true">${HEART}</span>`:''}
+ <span class="stage">${bimg(b,'sm')}</span>
+ <span class="meta"><h3 class="nm">${esc(b.name)}</h3><span class="hsn">${esc(b.house)}${nt?' · '+esc(nt):''}</span>
+ <span class="famline f-${k||''}">${k?`<i class="dot"></i>${esc(L[k].n)}`:esc(b.house)}</span>
+ <span class="rate">${stars}${k?ftag(k):''}</span></span>
+ ${b.status==='owned'?`<button type="button" class="laybtn" data-lay="${esc(b.id)}">${RINGS}Layer</button>`:'<span class="tag want wtag">Want</span>'}</article>`;
 }
 function drawCards(){
  const q=$('#q').value.trim().toLowerCase(),fs=$('#fs').value;
  const rows=bottles.filter(b=>(fs==='all'||b.status===fs)&&(!sel||(b.lanes||[]).includes(sel))&&(!q||(b.name+' '+b.house+' '+all(b).join(' ')).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
- $('#cards').innerHTML=rows.length?rows.map(card).join(''):`<div class="empty">${bottles.length?'Nothing matches.'+(sel?' Tap the highlighted bottle again to clear the family filter.':''):'No bottles yet.'}</div>`;
+ $('#cards').innerHTML=rows.length?rows.map(card).join(''):`<div class="empty" style="grid-column:1/-1">${bottles.length?'Nothing matches.'+(sel?' Tap All to clear the family filter.':''):'No bottles yet.'}</div>`;
+ $('#shcount').textContent=`${bottles.filter(b=>b.status==='owned').length} owned · ${bottles.filter(b=>b.status==='want').length} wanted`;
 }
 $('#q').addEventListener('input',drawCards);$('#fs').addEventListener('change',drawCards);
 $('#cards').addEventListener('click',async e=>{
@@ -475,7 +887,7 @@ $('#cards').addEventListener('click',async e=>{
  else if(d.del2){toDelete=null;if(db)await db.collection('bottles').doc(d.del2).delete().catch(err=>alertMsg(err))}
  else if(d.own){if(db)await db.collection('bottles').doc(d.own).update({status:'owned'}).catch(err=>alertMsg(err))}
 });
-function alertMsg(err){$('#sum').textContent='Could not save: '+(err&&err.message||'unknown error')+'. Only editors of this page can change it.'}
+function alertMsg(err){$('#sum').textContent='Could not save: '+(err&&err.message||'unknown error')+'. Try again.'}
 
 /* layering */
 function scorePair(a,b,occ){
@@ -505,13 +917,15 @@ function drawLayer(){
  const a=own.find(b=>b.id===$('#base').value);
  const name=id=>(bottles.find(b=>b.id===id)||{}).name||id;
  const mine=a?pairs.filter(p=>p.a===a.id||p.b===a.id):pairs;
- $('#saved').innerHTML=mine.length?mine.map(p=>`<div class="pair" style="grid-template-columns:auto minmax(0,1fr)"><span class="ratio">${esc(p.ra)} : ${esc(p.rb)}</span><div><b>${esc(name(p.a))}</b> + <b>${esc(name(p.b))}</b><div class="why">${esc(p.when)}</div></div></div>`).join(''):'<p class="note">No tested pairs with this one yet.</p>';
+ $('#basethumb').innerHTML=a?bimg(a,'sm'):'';$('#basename').textContent=a?a.name:'Choose a bottle';
+ const bo=id=>bottles.find(b=>b.id===id);
+ $('#saved').innerHTML=mine.length?mine.map(p=>`<div class="lrow"><span class="duo">${bo(p.a)?bimg(bo(p.a),'sm'):''}${bo(p.b)?bimg(bo(p.b),'sm'):''}</span><span class="lt"><span><b class="nm">${esc(name(p.a))}</b> + <b class="nm">${esc(name(p.b))}</b></span><span class="why">${esc(p.when)}</span></span>${rbars(p.ra+' : '+p.rb)}</div>`).join(''):'<p class="note">No tested pairs with this one yet.</p>';
  if(!a){$('#sugg').innerHTML='<div class="empty">Add an owned bottle to get suggestions.</div>';return}
  const occ=$('#occ').value;
  const res=own.filter(b=>b.id!==a.id).map(b=>scorePair(a,b,occ)).sort((x,y)=>y.s-x.s);
  const good=res.slice(0,5),bad=res.filter(r=>r.s<0).slice(-2);
  const mx=Math.max(1,...good.map(r=>r.s));
- $('#sugg').innerHTML=good.map(r=>`<div class="pair"><span class="ratio">${r.ratio}</span><div><b>${esc(a.name)}</b> + <b>${esc(r.b.name)}</b><div class="why">${esc(r.why)}</div></div><span class="score" aria-label="fit"><i style="width:${Math.max(6,r.s/mx*100)}%"></i></span></div>`).join('')+(bad.length?`<p class="note" style="margin-top:14px">Skip with ${esc(a.name)}: ${bad.map(r=>esc(r.b.name)+' ('+esc(r.why)+')').join('; ')}.</p>`:'');
+ $('#sugg').innerHTML=good.map(r=>`<div class="lrow" data-b="${esc(r.b.id)}" role="button" tabindex="0"><span class="th">${bimg(r.b,'sm')}</span><span class="lt"><span><b class="nm">${esc(a.name)}</b> + <b class="nm">${esc(r.b.name)}</b></span><span class="why">${esc(r.why)}</span><span class="score" aria-label="fit"><i style="width:${Math.max(6,r.s/mx*100)}%"></i></span></span>${rbars(r.ratio)}</div>`).join('')+(bad.length?`<p class="note" style="margin:12px 0">Skip with ${esc(a.name)}: ${bad.map(r=>esc(r.b.name)+' ('+esc(r.why)+')').join('; ')}.</p>`:'');
 }
 $('#base').addEventListener('change',drawLayer);$('#occ').addEventListener('change',drawLayer);
 
@@ -563,7 +977,7 @@ function runCheck(c){
  const src=(c.sources||[]).filter(s=>/^https:\/\//.test(s.url||''));
  $('#res').innerHTML=`<div class="card"><div class="house">${esc(c.house||'')}</div><h3 style="font-size:24px">${esc(c.name||'This bottle')}</h3>
  ${c._dup?dupBanner(c._dup):''}<div class="verdict v-${v}">${v==='buy'?'Buy it':v==='maybe'?'Maybe':'Skip it'}</div>
- <div class="chips">${c.lanes.map(k=>`<span class="chip" style="background:${L[k].c}">${esc(L[k].n)}</span>`).join('')}</div>
+ <div class="chips">${c.lanes.map(ftag).join('')}</div>
  ${reasons.map(r=>`<p style="margin:6px 0">${esc(r)}</p>`).join('')}
  ${src.length?`<p class="note">Sources: ${src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join(', ')}</p>`:''}
  <div class="row" style="margin-top:12px"><button class="b p" id="addown">Add as owned</button><button class="b" id="addwant">Add to want list</button></div><p class="note" id="addmsg"></p></div>`;
@@ -604,6 +1018,7 @@ function fillForm(b){
  $('#fst').value=b?.status||'owned';$('#fwho').value=b?.who||who;$('#fp').value='';$('#f').dataset.img=b?.img||'';$('#fr').value=b?.rating||'';$('#fm').value=b?.memo||'';$('#f').dataset.dna=b&&b.dna?JSON.stringify(b.dna):'';$('#f').dataset.added=b?.added||'';$('#ffst').textContent='';
  for(const o of $('#fl').options)o.selected=!!b&&(b.lanes||[]).includes(o.value);
  $('#fmsg').textContent='';location.hash='add';
+ formUI();
 }
 $('#freset').addEventListener('click',()=>fillForm(null));
 async function fillFromName(){
@@ -613,6 +1028,7 @@ async function fillFromName(){
   if(!c.top.length&&!c.heart.length&&!c.base.length){$('#ffst').textContent='No notes found for that name. Check the spelling or add the house, e.g. "Hayaati Lattafa".';return false}
   $('#fn').value=c.name;$('#fh').value=c.house;$('#ft').value=c.top.join(', ');$('#fhe').value=c.heart.join(', ');$('#fb').value=c.base.join(', ');
   for(const o of $('#fl').options)o.selected=c.lanes.includes(o.value);
+  syncFam();
   $('#f').dataset.dna=c.dna?JSON.stringify(c.dna):'';
   const dd=$('#fid').value?{alarm:false}:dupRisk(c);
   $('#ffst').innerHTML=esc('Filled from a web search'+(c.dna&&c.dna.kind==='inspired'?'. Inspired by '+c.dna.original:'')+'. '+(c.conflict?'Sources disagree: '+c.conflict+' ':'')+'Check against the box, then Save.')+(c.sources.length?' Sources: '+c.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||'link')}</a>`).join(', '):'')+(dd.alarm?' <b>Heads up: very close to '+esc(dd.list.map(x=>x.b.name).join(' and '))+'.</b>':'');
@@ -657,7 +1073,7 @@ function taste(){
 const tasteFit=(b,T)=>all(b).reduce((s,n)=>s+Math.max(-3,Math.min(4,T.map[n]||0)),0);
 function drawTaste(){
  const T=taste();
- const bar=(x,neg)=>`<div class="pair" style="grid-template-columns:minmax(0,1fr) 120px;padding:6px 0"><span>${esc(x.n)}</span><span class="score" style="width:120px"><i style="width:${Math.min(100,Math.abs(x.s)/(T.likes[0]?.s||3)*100)}%;${neg?'background:var(--coral)':''}"></i></span></div>`;
+ const bar=(x,neg)=>`<div class="pair" style="grid-template-columns:minmax(0,1fr) 120px;padding:6px 0"><span>${esc(x.n)}</span><span class="score" style="width:120px"><i style="width:${Math.min(100,Math.abs(x.s)/(T.likes[0]?.s||3)*100)}%;${neg?'background:var(--danger)':''}"></i></span></div>`;
  $('#taste').innerHTML=(T.likes.length?'<h3 style="font-size:18px;margin-top:14px">Notes you keep coming back to</h3>'+T.likes.map(x=>bar(x)).join(''):'<p class="note">Rate a few bottles as Love to train this.</p>')+(T.dislikes.length?'<h3 style="font-size:18px;margin-top:18px">Notes in bottles you disliked</h3>'+T.dislikes.map(x=>bar(x,1)).join(''):'');
  return T;
 }
@@ -679,21 +1095,39 @@ function drawToday(){
  const solo=ranked[0].b;
  const lay=ranked.slice(0,5).flatMap(x=>ranked.slice(0,6).filter(y=>y.b.id!==x.b.id).map(y=>{const p=scorePair(x.b,y.b,band==='hot'||band==='warm'?'day':'night');return{a:x.b,...p,s:p.s+x.s+y.s*.5}})).sort((a,c)=>c.s-a.s)[0];
  const names={hot:'Hot',warm:'Warm',cool:'Cool',cold:'Cold'};
- $('#today').innerHTML=`<div class="card"><div class="house">${names[band]}, ${t}°F, ${season()}</div>
- <h3 style="font-size:14px;margin-top:12px;color:var(--mute);font-family:Inter">Wear alone</h3><div class="verdict" style="font-size:28px">${esc(solo.name)}</div>
- <div class="chips">${(solo.lanes||[]).map(k=>`<span class="chip" style="background:${L[k].c}">${esc(L[k].n)}</span>`).join('')}</div>
- ${lay?`<h3 style="font-size:14px;margin-top:16px;color:var(--mute);font-family:Inter">Or layer</h3><div class="pair" style="border:0;padding-top:4px"><span class="ratio">${lay.ratio}</span><div><b>${esc(lay.a.name)}</b> + <b>${esc(lay.b.name)}</b><div class="why">${esc(lay.why)}</div></div><span></span></div>`:''}
- <p class="note">Also good today: ${ranked.slice(1,4).map(x=>esc(x.b.name)).join(', ')}.</p></div>`;
+ const WT={day:'today',night:'tonight',close:'close',gym:'fresh'}[when]||'today',WN=when==='night'?'tonight':'today';
+ $('#tdate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})+' · '+season();
+ $('#ttitle').innerHTML='Wear <i>'+WT+'</i>';
+ $('#wxpilltx').textContent=t+'° · '+band;
+ const lm=!!lay&&todayMode==='layer',hb=lm?lay.a:solo;
+ const tested=!!lay&&pairs.some(p=>(p.a===lay.a.id&&p.b===lay.b.id)||(p.a===lay.b.id&&p.b===lay.a.id));
+ const nl=b=>{const x=(b.top||[]).slice(0,2),y=(b.base||[]).slice(0,3);const yy=y.length>1?y.slice(0,-1).join(', ')+' and '+y[y.length-1]:y.join('');const s=(x.length?x.join(' and ')+(y.length?' over ':''):'')+yy;return s?s[0].toUpperCase()+s.slice(1)+'.':''};
+ $('#today').innerHTML=`<article class="hero">${lay?`<div class="seg lt-only tmode" role="group" aria-label="Pick style"><button type="button" data-tm="alone" class="${lm?'':'on'}" aria-pressed="${!lm}">Wear alone</button><button type="button" data-tm="layer" class="${lm?'on':''}" aria-pressed="${lm}">Layer ${esc(lay.ratio)}</button></div>`:''}
+ <div class="htxt"><div class="eyebrow acc">${lm?'Layered pick':'Wear alone'}${lm&&tested?' · Tested':''}</div>
+ <div class="eyebrow hhouse">${esc(hb.house)}</div>
+ <button type="button" class="hname" data-b="${esc(hb.id)}">${esc(hb.name)}</button>
+ <p class="hnotes">${esc(nl(hb))}</p>
+ <div class="chips">${(hb.lanes||[]).map(ftag).join('')}</div>
+ <div class="eyebrow hwx">${names[band]}, ${t}°F, ${season()}</div></div>
+ <button type="button" class="hart" data-b="${esc(hb.id)}" aria-label="${esc(hb.name)} details">${bimg(hb,'lg')}</button></article>
+ ${lm?`<article class="card paircard"><div class="phead"><h3 class="sect-h">Layering pairing</h3>${tested?'<span class="eyebrow acc">Tested</span>':''}</div>
+ <div class="prow"><button type="button" class="th" data-b="${esc(lay.b.id)}" aria-label="${esc(lay.b.name)} details">${bimg(lay.b,'sm')}</button>
+ <div><button type="button" class="hname nm" data-b="${esc(lay.b.id)}" style="font-size:22px;margin:0">${esc(lay.b.name)}</button><div class="eyebrow" style="margin-top:4px">${esc(lay.b.house)}</div><div class="why" style="margin-top:4px">${esc(lay.why)}</div></div>${rbars(lay.ratio)}</div>
+ <p class="note" style="margin-bottom:0">Sprays of ${esc(lay.a.name)} : ${esc(lay.b.name)}.</p></article>`:''}
+ <div class="btnrow"><button class="b p big" type="button" data-b="${esc(hb.id)}">Wear this ${WN}</button><button class="b big" type="button" data-lay="${esc(hb.id)}">See other picks</button></div>
+ <div class="minis">${lm?`<button type="button" class="card mini has-th" data-b="${esc(solo.id)}"><span class="eyebrow">Wear alone</span><span class="nm">${esc(solo.name)}</span><span class="why">${esc((L[(solo.lanes||[])[0]]||{}).n||'')}</span><span class="mth">${bimg(solo,'sm')}</span></button>`:lay?`<button type="button" class="card mini" data-b="${esc(lay.a.id)}"><span class="eyebrow">Layered pick</span><span class="nm">${esc(lay.a.name)} + ${esc(lay.b.name)}</span><span class="why">${esc(lay.ratio)}, ${esc(lay.why)}</span></button>`:''}
+ <div class="card mini"><span class="eyebrow">Also good today</span>${ranked.slice(1,4).map(x=>`<button type="button" class="alink" data-b="${esc(x.b.id)}">${esc(x.b.name)}</button>`).join('')}</div></div>`;
 }
 $('#temp').addEventListener('input',drawToday);$('#when').addEventListener('change',drawToday);
 try{const c=localStorage.getItem('city');if(c)$('#city').value=c}catch(e){}
 $('#wx').addEventListener('click',async()=>{
  const c=$('#city').value.trim();if(!c)return;try{localStorage.setItem('city',c)}catch(e){}
  $('#wxst').textContent='Checking the forecast…';$('#wx').disabled=true;
- try{const r=await scentShelf.weather(c);$('#temp').value=Math.round(r.high);$('#wxst').textContent=`${r.summary}, high ${Math.round(r.high)}°F in ${r.place} (Open-Meteo)`;drawToday()}
+ try{const r=await scentShelf.weather(c);$('#temp').value=Math.round(r.high);$('#wxst').textContent=`${r.summary}, high ${Math.round(r.high)}°F in ${r.place}`;drawToday()}
  catch(e){$('#wxst').textContent='Weather lookup failed. Type the high.'}
  $('#wx').disabled=false;
 });
+if($('#city').value)setTimeout(()=>$('#wx').click(),400);
 
 /* weekly */
 function weekNo(d=new Date()){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=(t.getDay()+6)%7;t.setDate(t.getDate()-day+3);const f=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-f)/864e5-3+((f.getDay()+6)%7))/7)}
@@ -709,10 +1143,10 @@ function drawWeek(){
  const plan=days.map((d,i)=>{let pick=ranked.find(x=>!used.has(x.b.id)&&(i%2?true:!(x.b.lanes||[]).includes(focus.k)))||ranked[i%ranked.length];if(i===2||i===5)pick=fb.length?{b:fb[(wk+i)%fb.length]}:pick;used.add(pick.b.id);return[d,pick.b]});
  const want=bottles.filter(b=>b.status==='want');const hunt=want.length?want[wk%want.length]:null;
  const note=INFO[focus.k].learn[wk%INFO[focus.k].learn.length];
- $('#week').innerHTML=`<h2 style="font-size:28px">Week ${wk} plan</h2><p class="note">Built for ${se}. Wed and Sat are your ${esc(focus.n.toLowerCase())} days for training your nose.</p>
- <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));margin-top:12px">${plan.map(([d,b])=>`<div class="card"><div class="house">${d}</div><b>${esc(b.name)}</b><div class="chips">${(b.lanes||[]).slice(0,1).map(k=>`<span class="chip" style="background:${L[k].c}">${esc(L[k].n)}</span>`).join('')}</div></div>`).join('')}</div>
- <div class="two" style="margin-top:14px"><div class="card"><h3 style="font-size:18px">Note of the week: ${esc(note)}</h3><p class="note">${esc(INFO[focus.k].tip)}</p><p class="note">Find it in: ${esc(own.filter(b=>all(b).some(n=>n.includes(note.split(' ')[0]))).map(b=>b.name).join(', ')||'none of your bottles yet')}.</p><a href="#el-${focus.k}" class="note">Open the ${esc(focus.n)} island</a></div>
- ${hunt?`<div class="card"><h3 style="font-size:18px">Hunt this week</h3><p><b>${esc(hunt.name)}</b> <span class="note">${esc(hunt.house)}</span></p><p class="note">${esc(hunt.memo||'From your want list.')}</p></div>`:''}</div>`;
+ $('#week').innerHTML=`<h2 class="sect-h" style="font-size:24px;margin-top:30px">Week ${wk} plan</h2><p class="note">Built for ${se}. Wed and Sat are your ${esc(focus.n.toLowerCase())} days for training your nose.</p>
+ <div class="days">${plan.map(([d,b])=>`<button type="button" class="day" data-b="${esc(b.id)}"><span class="eyebrow">${d}</span><span class="dth">${bimg(b,'sm')}</span><span class="dn">${esc(b.name)}</span></button>`).join('')}</div>
+ <div class="card"><div class="eyebrow">Note of the week</div><h3 style="margin-top:6px">${esc(note)}</h3><p class="note">${esc(INFO[focus.k].tip)}</p><p class="note">Find it in: ${esc(own.filter(b=>all(b).some(n=>n.includes(note.split(' ')[0]))).map(b=>b.name).join(', ')||'none of your bottles yet')}.</p><a href="#el-${focus.k}" class="tlink">Learn about ${esc(focus.n)} ›</a></div>
+ ${hunt?`<button type="button" class="card" data-b="${esc(hunt.id)}"><div class="eyebrow">Hunt this week</div><h3 style="margin-top:6px">${esc(hunt.name)}</h3><div class="house" style="margin-top:4px">${esc(hunt.house)}</div><p class="note">${esc(hunt.memo||'From your want list.')}</p></button>`:''}`;
 }
 
 /* discover */
@@ -742,7 +1176,7 @@ Verify each pick's notes on a retailer or brand page. Give 6 picks. Return only 
   const items=Array.isArray(r.items)?r.items.slice(0,8):[];
   const ar=x=>Array.isArray(x)?x.map(s=>String(s).toLowerCase()).slice(0,12):[];
   window._disc=items.map(i=>({dna:(()=>{const v=String(i.inspired||'').trim();return v.toLowerCase()==='original'?{kind:'original',original:''}:v?{kind:'inspired',original:v.slice(0,80)}:undefined})(),name:String(i.name||''),house:String(i.house||''),fills:String(i.why||''),bridge:String(i.bridge||''),price:String(i.price||''),url:String(i.url||''),top:ar(i.top),heart:ar(i.heart),base:ar(i.base)}));
-  $('#discres').innerHTML=window._disc.length?window._disc.map((i,ix)=>{const ln=autoLanes(i);const dr=dupRisk(i);return`<div class="card"><div class="house">${esc(i.house)}${i.price?' · '+esc(i.price):''}</div><h3>${esc(i.name)}</h3>${dr.alarm?'<span class="tag dis">Duplicate risk: '+esc(dr.list[0].b.name)+'</span>':''}<div class="chips">${ln.map(k=>`<span class="chip" style="background:${L[k].c}">${esc(L[k].n)}</span>`).join('')}</div><p style="margin:6px 0">${esc(i.fills)}</p>${i.bridge?`<p class="note">Bridge note: ${esc(i.bridge)}</p>`:''}<div class="tier"><b>Base</b>${esc(i.base.join(', '))}</div><div class="row" style="margin-top:8px"><button class="b" data-ck="${ix}">Run the check</button><button class="b" data-wl="${ix}">Want list</button>${/^https:\/\//.test(i.url)?`<a href="${esc(i.url)}" target="_blank" rel="noopener" class="note">Source</a>`:''}</div></div>`}).join(''):'<div class="empty">Nothing came back. Try another store or budget.</div>';
+  $('#discres').innerHTML=window._disc.length?window._disc.map((i,ix)=>{const ln=autoLanes(i);const dr=dupRisk(i);return`<div class="card"><div class="house">${esc(i.house)}${i.price?' · '+esc(i.price):''}</div><h3>${esc(i.name)}</h3>${dr.alarm?'<span class="tag dis">Duplicate risk: '+esc(dr.list[0].b.name)+'</span>':''}<div class="chips">${ln.map(ftag).join('')}</div><p style="margin:6px 0">${esc(i.fills)}</p>${i.bridge?`<p class="note">Bridge note: ${esc(i.bridge)}</p>`:''}<div class="tier"><b>Base</b>${esc(i.base.join(', '))}</div><div class="row" style="margin-top:8px"><button class="b" data-ck="${ix}">Run the check</button><button class="b" data-wl="${ix}">Want list</button>${/^https:\/\//.test(i.url)?`<a href="${esc(i.url)}" target="_blank" rel="noopener" class="note">Source</a>`:''}</div></div>`}).join(''):'<div class="empty">Nothing came back. Try another store or budget.</div>';
   $('#discst').textContent='From a web search. Stock changes store to store, so treat these as leads.';
  }catch(e){$('#discst').textContent='Search failed. Try again in a minute.'}
  $('#disc').disabled=false;
@@ -772,13 +1206,13 @@ Exclude anything they already own: ${own.map(b=>b.name).join(', ')}. Their liked
   window._lv={c,sim:L_(r.similar),love:L_(r.love)};
   const item=(x,i,src)=>`<div class="pair" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(x.name)}</b> <span class="note">${esc(x.house||'')}${x.price?' · '+esc(x.price):''}${x.kind?' · '+esc(x.kind):''}</span><div class="why">${esc(x.why||'')}</div></div><button class="b" data-lvck="${src}:${i}">Check</button></div>`;
   $('#lvres').innerHTML=`<div style="margin-top:16px"><div class="house">${esc(c.house)}</div><h3 style="font-size:24px">${esc(c.name)}</h3>
-  <div class="chips">${c.lanes.map(k=>`<span class="chip" style="background:${L[k].c}">${esc(L[k].n)}</span>`).join('')}</div>
+  <div class="chips">${c.lanes.map(ftag).join('')}</div>
   <p style="margin:4px 0">${esc(String(r.summary||''))}</p>
   ${['top','heart','base'].map(t=>c[t].length?`<div class="tier"><b>${t[0].toUpperCase()+t.slice(1)}</b>${esc(c[t].join(', '))}</div>`:'').join('')}
   <div class="grid" style="margin-top:14px">
   <div class="card"><h3 style="font-size:18px">Where to buy</h3>${L_(r.buy).map(x=>`<div class="pair" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(x.where)}</b> <span class="note">${esc(x.price||'')}</span><div class="why">${esc(x.note||'')}</div></div>${link(x.url)}</div>`).join('')||'<p class="note">No listings found.</p>'}</div>
   <div class="card"><h3 style="font-size:18px">Smells similar</h3>${window._lv.sim.map((x,i)=>item(x,i,'sim')).join('')||'<p class="note">None found.</p>'}</div>
-  <div class="card"><h3 style="font-size:18px">Layers with your shelf</h3>${lay.map(p=>`<div class="pair"><span class="ratio" style="color:var(--deep)">${p.ratio}</span><div><b>${esc(p.b.name)}</b><div>${p.occ.map(o=>`<span class="occ">${esc(OCC[o])}</span>`).join('')}</div><div class="why">${esc(p.why)}</div></div><span></span></div>`).join('')||'<p class="note">Nothing on your shelf pairs strongly. Wear it alone.</p>'}<p class="note">Ratio is sprays of ${esc(c.name)} : your bottle.</p></div>
+  <div class="card"><h3 style="font-size:18px">Layers with your shelf</h3>${lay.map(p=>`<div class="pair">${rbars(p.ratio)}<div><b>${esc(p.b.name)}</b><div>${p.occ.map(o=>`<span class="occ">${esc(OCC[o])}</span>`).join('')}</div><div class="why">${esc(p.why)}</div></div><span></span></div>`).join('')||'<p class="note">Nothing on your shelf pairs strongly. Wear it alone.</p>'}<p class="note">Ratio is sprays of ${esc(c.name)} : your bottle.</p></div>
   <div class="card"><h3 style="font-size:18px">If you like this, you'll love</h3>${window._lv.love.map((x,i)=>item(x,i,'love')).join('')||'<p class="note">None found.</p>'}</div>
   </div><div class="row" style="margin-top:12px"><button class="b" data-lvadd="owned">I own it</button><button class="b" data-lvadd="want">Add to want list</button></div></div>`;
   $('#lvst').textContent='From a web search. Prices and stock change, so confirm before you buy.';
@@ -806,9 +1240,9 @@ const LESSONS=[
 const LEVELS=[['Beginner',0],['Explorer',30],['Enthusiast',55],['Collector',75],['Connoisseur',92]];
 function drawProfile(){
  if(!$('#plikes'))return;
- const chips=(k,col)=>(prof[k]||[]).map((n,i)=>`<button class="chip" style="background:${col};border:0;cursor:pointer;min-height:32px" data-rm="${k}:${i}" aria-label="Remove ${esc(n)}">${esc(n)} ×</button>`).join('')||'<span class="note">None yet.</span>';
- $('#plikes').innerHTML=chips('likes','#2f7a5a');$('#pavoid').innerHTML=chips('avoids','#8a3a30');
- $('#prules').innerHTML=(prof.rules||[]).map((n,i)=>`<p style="margin:4px 0">${esc(n)} <button class="b" style="min-height:32px;padding:0 10px" data-rm="rules:${i}" aria-label="Remove rule">×</button></p>`).join('')||'<p class="note">None yet.</p>';
+ const chips=(k,col)=>(prof[k]||[]).map((n,i)=>`<button class="chip ${col}" data-rm="${k}:${i}" aria-label="Remove ${esc(n)}">${esc(n)}&nbsp;×</button>`).join('')||'<span class="note">None yet.</span>';
+ $('#plikes').innerHTML=chips('likes','like');$('#pavoid').innerHTML=chips('avoids','avoid');
+ $('#prules').innerHTML=(prof.rules||[]).map((n,i)=>`<div class="rule"><span>${esc(n)}</span><button class="shx" data-rm="rules:${i}" aria-label="Remove rule">${XICON}</button></div>`).join('')||'<p class="note">None yet.</p>';
  const own=bottles.filter(b=>b.status==='owned'),T=taste();
  const fam=LANES.map(l=>[l,own.filter(b=>(b.lanes||[]).includes(l.k)).length]).sort((a,b)=>b[1]-a[1]);
  const loved=own.filter(b=>b.rating==='love').map(b=>b.name);
@@ -824,9 +1258,9 @@ function drawProfile(){
  const parts=[['Elements on your shelf',elems,9,'Own at least one bottle in every element.'],['Houses explored',houses,20,'Try bottles from 20 different houses.'],['Distinct notes you own',notes,150,'Wear your way to 150 different notes.'],['Lessons learned',done,LESSONS.length,'Finish every lesson below.'],['Bottles rated',rated,own.length||1,'Rate every bottle so the app learns you.']];
  const score=Math.round(parts.reduce((s,p)=>s+Math.min(1,p[1]/p[2]),0)/parts.length*100);
  const lv=[...LEVELS].reverse().find(l=>score>=l[1]),nx=LEVELS.find(l=>l[1]>score);
- $('#level').innerHTML=`<div class="card"><div class="house">Level</div><div class="verdict" style="color:var(--deep)">${lv[0]}</div><div class="score" style="width:100%;height:10px"><i style="width:${score}%"></i></div><p class="note">${score} of 100${nx?', '+(nx[1]-score)+' to '+nx[0]:''}.</p>
+ $('#level').innerHTML=`<div class="card"><div class="eyebrow">Level</div><div class="verdict">${lv[0]}</div><div class="score"><i style="width:${score}%"></i></div><p class="note">${score} of 100${nx?', '+(nx[1]-score)+' to '+nx[0]:''}.</p>
  ${parts.map(p=>`<div class="pair" style="grid-template-columns:minmax(0,1fr) auto;padding:8px 0"><div>${esc(p[0])}<div class="why">${esc(p[3])}</div></div><b>${Math.min(p[1],p[2])} / ${p[2]}</b></div>`).join('')}</div>`;
- $('#lessons').innerHTML=LESSONS.map(([id,t,body])=>{const on=(progress.done||[]).includes(id);return`<details class="card" style="margin-bottom:8px"><summary style="cursor:pointer;font-weight:600;min-height:28px">${on?'✓ ':''}${esc(t)}</summary><p style="margin:8px 0">${esc(body)}</p><button class="b${on?'':' p'}" data-ls="${id}">${on?'Mark not learned':'Got it'}</button></details>`}).join('');
+ $('#lessons').innerHTML=LESSONS.map(([id,t,body])=>{const on=(progress.done||[]).includes(id);return`<details class="card" style="margin-bottom:8px"><summary><span>${on?'<span class="chk">✓</span> ':''}${esc(t)}</span></summary><p style="margin:8px 0">${esc(body)}</p><button class="b${on?'':' p'}" data-ls="${id}">${on?'Mark not learned':'Got it'}</button></details>`}).join('');
 }
 $('#v-profile').addEventListener('click',async e=>{
  const t=e.target.closest('button');if(!t||!db)return;
@@ -885,7 +1319,8 @@ function subProf(){if(!db)return;if(unsubP)unsubP();prof={likes:[],avoids:[],rul
 function applyWho(){
  bottles=allB.filter(b=>(b.who||'me')===who);picked=null;OCC.date=who==='wife'?'Date night with you':'Date night with your wife';
  $('#who').querySelectorAll('button').forEach(x=>{const on=x.dataset.w===who;x.classList.toggle('p',on);x.setAttribute('aria-pressed',on)});
- $('#htitle').textContent=who==='wife'?'Her shelf':'Your shelf';
+ $('#htitle').innerHTML=who==='wife'?'Her <i>Shelf</i>':'<span class="dk-only">The</span><span class="lt-only">My</span> <i>Shelf</i>';
+ $('#mast').innerHTML=who==='wife'?'Her <i>collection</i>':'Chris\'s <i>collection</i>';
  if(!$('#fid').value)$('#fwho').value=who;
  render();
 }
@@ -899,21 +1334,28 @@ function route(){
  if(v==='element')drawElement(h.slice(3));
  for(const s of VIEWS)$('#v-'+s).hidden=s!==v;
  if(v==='profile')drawProfile();if(v==='today')drawToday();
- document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const tab=v==='discover'||v==='check'?'check':v==='add'?'shelf':v;
+ document.querySelectorAll('.tabbar a').forEach(a=>{if(a.dataset.t===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='layer')drawLayer();
- const cur=document.querySelector('.tabs a[aria-current]');if(cur)cur.scrollIntoView({inline:'nearest',block:'nearest'});
+ $('#storehead').hidden=!(v==='check'||v==='discover');
+ $('#storeseg').querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===v));
+ const BACK={add:['shelf','Shelf'],element:['learn','Elements'],profile:['','Back'],learn:['','Back'],settings:['','Back']}[v];
+ const br=$('#backrow');br.hidden=!BACK;if(BACK){br.textContent='‹ '+BACK[1];br.dataset.to=BACK[0]}
+ if(lastView!==null&&lastView!==v){if(v==='check'&&lastView==='discover'&&!segNav)setTimeout(()=>$('#checkcard').scrollIntoView({block:'start'}),0);else scrollTo(0,0)}
+ if(openSheet&&openSheet.id!=='pick')hideSheet(openSheet,true);
+ segNav=false;lastView=v;syncSegs();
 }
-addEventListener('hashchange',route);route();
-function render(){drawShelf();drawCards();drawLayer();drawToday();drawProfile();drawWeek();const h=location.hash;if(h.startsWith('#el-'))drawElement(h.slice(4))}
+addEventListener('hashchange',()=>{navCount++;route()});route();
+function render(){drawShelf();drawCards();drawLayer();drawToday();drawProfile();drawWeek();const h=location.hash;if(h.startsWith('#el-'))drawElement(h.slice(4));syncSegs()}
 drawShelf();drawCards();
 
 const timer=setTimeout(()=>{if(!allB.length)drawShelf()},10000);
 (async()=>{
- const c=window.claude;if(!c||!c.use){$('#sum').textContent='Open this page in Claude to load your collection.';return}
+ const c=window.claude;if(!c||!c.use){$('#sum').textContent='Could not load your collection. Close and reopen the app.';return}
  c.use('sample').then(s=>{sample=s;if(!s)$('#look').hidden=true});
  c.use('assets').then(a=>{assets=a;if(!a){$('#fp').hidden=true;$('#fpst').hidden=true;document.querySelector('label[for=fp]').hidden=true}});
  db=await c.use('db');
- if(!db){clearTimeout(timer);$('#sum').textContent='Sign in to Claude to see your collection.';return}
+ if(!db){clearTimeout(timer);$('#sum').textContent='Could not open storage on this phone.';return}
  db.collection('bottles').onSnapshot(s=>{clearTimeout(timer);allB=s.docs.map(d=>({id:d.id,...d.data()}));applyWho();setTimeout(autoComplete,500)},err=>{clearTimeout(timer);$('#sum').textContent='Could not load the collection.'});
  subProf();
  db.collection('progress').doc('me').onSnapshot(d=>{if(d.exists)progress={done:d.data().done||[]};drawProfile()},()=>{});
@@ -944,7 +1386,7 @@ async function autoComplete(){
  $('#akeysave').addEventListener('click',()=>{const v=$('#akey').value.trim();if(!v){st('Paste your key first.');return}scentShelf.setKey(v);$('#akey').value='';st('Saved on this phone.');autoRan=false;autoComplete()});
  $('#akeyclear').addEventListener('click',()=>{scentShelf.clearKey();st('Key removed.')});
  $('#akeytest').addEventListener('click',async()=>{const v=$('#akey').value.trim()||scentShelf.getKey();if(!v){st('No key to test.');return}st('Testing…');$('#akeytest').disabled=true;
-  try{const r=await scentShelf.testKey(v);st('Key works. Claude replied: '+r)}catch(e){st('Key test failed: '+(e&&e.message||'error'))}$('#akeytest').disabled=false});
+  try{await scentShelf.testKey(v);st('Key works.')}catch(e){st('Key test failed: '+(e&&e.message||'error'))}$('#akeytest').disabled=false});
  $('#bkexp').addEventListener('click',async()=>{const d=scentShelf.exportData();const blob=new Blob([JSON.stringify(d,null,1)],{type:'application/json'});const name='scent-shelf-backup-'+new Date().toLocaleDateString('en-CA')+'.json';
   const file=new File([blob],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});$('#bkst').textContent='Backup shared.';return}catch(e){if(e&&e.name==='AbortError')return}}

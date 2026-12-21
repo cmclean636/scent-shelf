@@ -50,6 +50,21 @@
     await tx('readwrite', s => rows.forEach(r => s.put(r, k(r.c, r.id))));
     rows.forEach(r => mem.set(k(r.c, r.id), r));
   }
+  const DEFAULT_BOTTLE_PHOTOS = {"al-safwah-oil":"bottles/al-safwah-oil.png","amber-oud":"bottles/amber-oud.png","amber-oud-aqua-dubai":"bottles/amber-oud-aqua-dubai.png","amber-oud-dubai-night":"bottles/amber-oud-dubai-night.png","artisan-pure":"bottles/artisan-pure.png","bad-boy":"bottles/bad-boy.png","club-de-nuit-intense-overdose":"bottles/club-de-nuit-intense-overdose.png","club-de-nuit-sillage":"bottles/club-de-nuit-sillage.png","detour-noir":"bottles/detour-noir.png","hawas-nautilus":"bottles/hawas-nautilus.png","hayaati":"bottles/hayaati.png","island":"bottles/island.png","lion":"bottles/lion.png","liquid-brun-limited":"bottles/liquid-brun-limited.png","maahir-honor":"bottles/maahir-honor.png","maison-blanc":"bottles/maison-blanc.png","maison-bleu":"bottles/maison-bleu.png","midnight-desert":"bottles/midnight-desert.png","nitro-gold":"bottles/nitro-gold.png","nitro-pour-homme":"bottles/nitro-pour-homme.png","nitro-red":"bottles/nitro-red.png","platinum-edition":"bottles/platinum-edition.png","prodigy":"bottles/prodigy.png","ra-ed-absolu":"bottles/ra-ed-absolu.png","spicebomb":"bottles/spicebomb.png","touch-for-men":"bottles/touch-for-men.png","vulcan-red-eyes":"bottles/vulcan-red-eyes.png"};
+  async function backfillBottlePhotos() {
+    const updates = [];
+    for (const r of mem.values()) {
+      if (r.c !== 'bottles' || !r.data) continue;
+      if (r.data.img || r.data.photo) continue;
+      const def = DEFAULT_BOTTLE_PHOTOS[r.id];
+      if (def) {
+        const next = { ...r.data, img: def };
+        updates.push({ c: r.c, id: r.id, data: next });
+      }
+    }
+    if (updates.length) await putMany(updates);
+  }
+
   async function seedIfEmpty() {
     if (mem.size || localStorage.getItem('seeded')) return;
     const rows = [];
@@ -133,6 +148,7 @@
     await tx('readwrite', s => s.clear());
     mem.clear();
     await putMany(rows);
+    await backfillBottlePhotos();
     notify();
     return rows.length;
   }
@@ -244,6 +260,7 @@
       idb = await openIDB();
       await loadAll();
       await seedIfEmpty();
+      await backfillBottlePhotos();
     } catch (e) { console.error('Storage failed', e); }
     readyResolve();
   })();

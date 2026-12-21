@@ -629,10 +629,10 @@ const sweetBase=b=>(b.base||[]).some(n=>SWEETBASE.some(w=>n.includes(w)));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'bottle';
 
 /* ui: bottle images */
-const BOTTLE_PHOTOS={}; // optional bundled cutouts in assets/bottles/, keyed by bottle id. Empty until files exist.
+const BOTTLE_PHOTOS={"al-safwah-oil":"bottles/al-safwah-oil.png","amber-oud":"bottles/amber-oud.png","amber-oud-aqua-dubai":"bottles/amber-oud-aqua-dubai.png","amber-oud-dubai-night":"bottles/amber-oud-dubai-night.png","artisan-pure":"bottles/artisan-pure.png","bad-boy":"bottles/bad-boy.png","club-de-nuit-intense-overdose":"bottles/club-de-nuit-intense-overdose.png","club-de-nuit-sillage":"bottles/club-de-nuit-sillage.png","detour-noir":"bottles/detour-noir.png","hawas-nautilus":"bottles/hawas-nautilus.png","hayaati":"bottles/hayaati.png","island":"bottles/island.png","lion":"bottles/lion.png","liquid-brun-limited":"bottles/liquid-brun-limited.png","maahir-honor":"bottles/maahir-honor.png","maison-blanc":"bottles/maison-blanc.png","maison-bleu":"bottles/maison-bleu.png","midnight-desert":"bottles/midnight-desert.png","nitro-gold":"bottles/nitro-gold.png","nitro-pour-homme":"bottles/nitro-pour-homme.png","nitro-red":"bottles/nitro-red.png","platinum-edition":"bottles/platinum-edition.png","prodigy":"bottles/prodigy.png","ra-ed-absolu":"bottles/ra-ed-absolu.png","spicebomb":"bottles/spicebomb.png","touch-for-men":"bottles/touch-for-men.png","vulcan-red-eyes":"bottles/vulcan-red-eyes.png"};
 const photoSrc=b=>{
- const u=b&&b.img;
- if(typeof u==='string'&&(/^(https:\/\/|data:image\/|\/_blob\/|assets\/)/.test(u)))return u;
+ const u=b&&(b.img||b.photo);
+ if(typeof u==='string'&&(/^(https:\/\/|data:image\/|\/_blob\/|assets\/|bottles\/)/.test(u)))return u;
  return BOTTLE_PHOTOS[b&&b.id]||'';
 };
 const initials=n=>String(n||'').split(/\s+/).filter(w=>/^[A-Za-z0-9]/.test(w)&&!['de','al','the','of','pour','for','by'].includes(w.toLowerCase())).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'S';

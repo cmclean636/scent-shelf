@@ -232,7 +232,7 @@ a{color:inherit}
 <form id="f">
 <h2 style="font-size:28px" id="ftitle">Add a bottle</h2>
 <input type="hidden" id="fid">
-<label for="fn">Name</label><input id="fn" required>
+<label for="fn">Name</label><div class="row"><input id="fn" required enterkeyhint="search" placeholder="e.g. Amber Oud Gold Edition" style="flex:1 1 200px;width:auto"><button class="b p" type="button" id="ffill">Fill from name</button></div><p class="note" id="ffst">Type the name and tap Fill. It looks up the house, notes, families and what it is inspired by.</p>
 <label for="fh">House</label><input id="fh">
 <label for="ft">Top notes</label><input id="ft" placeholder="comma separated">
 <label for="fhe">Heart notes</label><input id="fhe">
@@ -577,14 +577,19 @@ $('#res').addEventListener('click',async e=>{
  $('#addmsg').textContent='Added to your '+(id==='addown'?'shelf.':'want list.');
 });
 let sample=null,assets=null;
+async function findBottle(n){
+  const r=await sample.json(`Find the official fragrance notes (top, heart, base) for the perfume "${n}". Use the brand's site or two or more retailers. If it is discontinued or from a small or regional brand (for example Brazilian houses like O Boticário or Natura), still find its notes from Fragrantica, Parfumo, Basenotes or archived listings. If retailers list different notes, use the version most sources agree on and describe the disagreement in one short sentence in "conflict" (empty string if they agree). Return only JSON: { "inspired":"the famous original a retailer, the brand, Fragrantica or Parfumo states it is inspired by or a dupe of (e.g. Erba Pura by Xerjoff), or \"original\" if it is itself a well known original, else empty","name":"exact product name","house":"brand","top":["note"],"heart":["note"],"base":["note"],"conflict":"","sources":[{"title":"","url":"https://..."}]}. Notes lowercase, no adjectives.`,{webSearch:true,modelTier:'default'});
+  const ar=x=>Array.isArray(x)?x.map(s=>String(s).toLowerCase().trim()).filter(Boolean).slice(0,15):[];
+  const c={dna:(()=>{const v=String(r.inspired||'').trim();return v.toLowerCase()==='original'?{kind:'original',original:''}:v?{kind:'inspired',original:v.slice(0,80)}:undefined})(),name:String(r.name||n),house:String(r.house||''),top:ar(r.top),heart:ar(r.heart),base:ar(r.base),conflict:String(r.conflict||''),sources:Array.isArray(r.sources)?r.sources.slice(0,4).map(s=>({title:String(s.title||''),url:String(s.url||'')})):[]};
+  if(c.dna&&c.sources[0])c.dna.src=c.sources[0].url;if(c.dna)c.dna.checked=new Date().toLocaleDateString('en-CA');
+  c.lanes=autoLanes(c);return c;
+}
 $('#look').addEventListener('click',async()=>{
  const n=$('#cn').value.trim();if(!n){$('#lookst').textContent='Type a bottle name first.';return}
  if(!sample){$('#lookst').textContent='Note lookup is not available here. Paste the notes instead.';return}
  $('#lookst').textContent='Searching retailers for the notes…';$('#look').disabled=true;
  try{
-  const r=await sample.json(`Find the official fragrance notes (top, heart, base) for the perfume "${n}". Use the brand's site or two or more retailers. If it is discontinued or from a small or regional brand (for example Brazilian houses like O Boticário or Natura), still find its notes from Fragrantica, Parfumo, Basenotes or archived listings. If retailers list different notes, use the version most sources agree on and describe the disagreement in one short sentence in "conflict" (empty string if they agree). Return only JSON: { "inspired":"the famous original a retailer, the brand, Fragrantica or Parfumo states it is inspired by or a dupe of (e.g. Erba Pura by Xerjoff), or \"original\" if it is itself a well known original, else empty","name":"exact product name","house":"brand","top":["note"],"heart":["note"],"base":["note"],"conflict":"","sources":[{"title":"","url":"https://..."}]}. Notes lowercase, no adjectives.`,{webSearch:true,modelTier:'default'});
-  const ar=x=>Array.isArray(x)?x.map(s=>String(s).toLowerCase().trim()).filter(Boolean).slice(0,15):[];
-  const c={dna:(()=>{const v=String(r.inspired||'').trim();return v.toLowerCase()==='original'?{kind:'original',original:''}:v?{kind:'inspired',original:v.slice(0,80)}:undefined})(),name:String(r.name||n),house:String(r.house||''),top:ar(r.top),heart:ar(r.heart),base:ar(r.base),conflict:String(r.conflict||''),sources:Array.isArray(r.sources)?r.sources.slice(0,4).map(s=>({title:String(s.title||''),url:String(s.url||'')})):[]};
+  const c=await findBottle(n);
   $('#cn').value=c.name;$('#ct').value=c.top.join(', ');$('#ch').value=c.heart.join(', ');$('#cb').value=c.base.join(', ');
   $('#lookst').textContent='Found notes. Double check them against the box if you can.';runCheck(c);
  }catch(err){$('#lookst').textContent=err&&err.code==='not_granted'?'Lookup is turned off for this page. Paste the notes instead.':'Lookup failed. Paste the notes instead.'}
@@ -596,11 +601,26 @@ $('#fl').innerHTML=LANES.map(l=>`<option value="${l.k}">${esc(l.n)}</option>`).j
 function fillForm(b){
  $('#fid').value=b?b.id:'';$('#ftitle').textContent=b?'Edit '+b.name:'Add a bottle';
  $('#fn').value=b?.name||'';$('#fh').value=b?.house||'';$('#ft').value=(b?.top||[]).join(', ');$('#fhe').value=(b?.heart||[]).join(', ');$('#fb').value=(b?.base||[]).join(', ');
- $('#fst').value=b?.status||'owned';$('#fwho').value=b?.who||who;$('#fp').value='';$('#f').dataset.img=b?.img||'';$('#fr').value=b?.rating||'';$('#fm').value=b?.memo||'';
+ $('#fst').value=b?.status||'owned';$('#fwho').value=b?.who||who;$('#fp').value='';$('#f').dataset.img=b?.img||'';$('#fr').value=b?.rating||'';$('#fm').value=b?.memo||'';$('#f').dataset.dna=b&&b.dna?JSON.stringify(b.dna):'';$('#f').dataset.added=b?.added||'';$('#ffst').textContent='';
  for(const o of $('#fl').options)o.selected=!!b&&(b.lanes||[]).includes(o.value);
  $('#fmsg').textContent='';location.hash='add';
 }
 $('#freset').addEventListener('click',()=>fillForm(null));
+async function fillFromName(){
+ const n=$('#fn').value.trim();if(!n){$('#ffst').textContent='Type a bottle name first.';return}
+ $('#ffst').textContent='Looking up '+n+'… (about 20 to 60 seconds)';$('#ffill').disabled=true;
+ try{const c=await findBottle(n);
+  if(!c.top.length&&!c.heart.length&&!c.base.length){$('#ffst').textContent='No notes found for that name. Check the spelling or add the house, e.g. "Hayaati Lattafa".';return}
+  $('#fn').value=c.name;$('#fh').value=c.house;$('#ft').value=c.top.join(', ');$('#fhe').value=c.heart.join(', ');$('#fb').value=c.base.join(', ');
+  for(const o of $('#fl').options)o.selected=c.lanes.includes(o.value);
+  $('#f').dataset.dna=c.dna?JSON.stringify(c.dna):'';
+  const dd=$('#fid').value?{alarm:false}:dupRisk(c);
+  $('#ffst').innerHTML=esc('Filled from a web search'+(c.dna&&c.dna.kind==='inspired'?'. Inspired by '+c.dna.original:'')+'. '+(c.conflict?'Sources disagree: '+c.conflict+' ':'')+'Check against the box, then Save.')+(c.sources.length?' Sources: '+c.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||'link')}</a>`).join(', '):'')+(dd.alarm?' <b>Heads up: very close to '+esc(dd.list.map(x=>x.b.name).join(' and '))+'.</b>':'');
+ }catch(err){$('#ffst').textContent=err&&err.code==='no_key'?'Add your Anthropic API key in Settings first.':'Lookup failed: '+(err&&err.message||'error')+'. You can type the notes in.'}
+ finally{$('#ffill').disabled=false}
+}
+$('#ffill').addEventListener('click',fillFromName);
+$('#fn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fillFromName()}});
 $('#f').addEventListener('submit',async e=>{
  e.preventDefault();
  const b={who:$('#fwho').value,name:$('#fn').value.trim(),house:$('#fh').value.trim(),top:list($('#ft').value),heart:list($('#fhe').value),base:list($('#fb').value),status:$('#fst').value,rating:$('#fr').value,memo:$('#fm').value.trim()};
@@ -608,6 +628,8 @@ $('#f').addEventListener('submit',async e=>{
  const picked=[...$('#fl').selectedOptions].map(o=>o.value);
  b.lanes=picked.length?picked:autoLanes(b);
  if($('#f').dataset.img)b.img=$('#f').dataset.img;
+ if($('#f').dataset.dna){try{b.dna=JSON.parse($('#f').dataset.dna)}catch(e){}}
+ if($('#f').dataset.added)b.added=$('#f').dataset.added;
  const file=$('#fp').files[0];
  if(file){if(!assets){$('#fmsg').textContent='Photo uploads are not available here. Saving without it.'}else{try{$('#fmsg').textContent='Uploading photo…';const r=await assets.upload(file);b.img=r.url}catch(err){$('#fmsg').textContent='Photo upload failed: '+(err&&err.message||'error')+'. Saving without it.'}}}
  const dd=$('#fid').value?{alarm:false}:dupRisk(b);

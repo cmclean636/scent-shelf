@@ -607,22 +607,24 @@ function fillForm(b){
 }
 $('#freset').addEventListener('click',()=>fillForm(null));
 async function fillFromName(){
- const n=$('#fn').value.trim();if(!n){$('#ffst').textContent='Type a bottle name first.';return}
+ const n=$('#fn').value.trim();if(!n){$('#ffst').textContent='Type a bottle name first.';return false}
  $('#ffst').textContent='Looking up '+n+'… (about 20 to 60 seconds)';$('#ffill').disabled=true;
  try{const c=await findBottle(n);
-  if(!c.top.length&&!c.heart.length&&!c.base.length){$('#ffst').textContent='No notes found for that name. Check the spelling or add the house, e.g. "Hayaati Lattafa".';return}
+  if(!c.top.length&&!c.heart.length&&!c.base.length){$('#ffst').textContent='No notes found for that name. Check the spelling or add the house, e.g. "Hayaati Lattafa".';return false}
   $('#fn').value=c.name;$('#fh').value=c.house;$('#ft').value=c.top.join(', ');$('#fhe').value=c.heart.join(', ');$('#fb').value=c.base.join(', ');
   for(const o of $('#fl').options)o.selected=c.lanes.includes(o.value);
   $('#f').dataset.dna=c.dna?JSON.stringify(c.dna):'';
   const dd=$('#fid').value?{alarm:false}:dupRisk(c);
   $('#ffst').innerHTML=esc('Filled from a web search'+(c.dna&&c.dna.kind==='inspired'?'. Inspired by '+c.dna.original:'')+'. '+(c.conflict?'Sources disagree: '+c.conflict+' ':'')+'Check against the box, then Save.')+(c.sources.length?' Sources: '+c.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||'link')}</a>`).join(', '):'')+(dd.alarm?' <b>Heads up: very close to '+esc(dd.list.map(x=>x.b.name).join(' and '))+'.</b>':'');
- }catch(err){$('#ffst').textContent=err&&err.code==='no_key'?'Add your Anthropic API key in Settings first.':'Lookup failed: '+(err&&err.message||'error')+'. You can type the notes in.'}
+  return true;
+ }catch(err){$('#ffst').textContent=err&&err.code==='no_key'?'Add your Anthropic API key in Settings first.':'Lookup failed: '+(err&&err.message||'error')+'. You can type the notes in.';return false}
  finally{$('#ffill').disabled=false}
 }
 $('#ffill').addEventListener('click',fillFromName);
 $('#fn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fillFromName()}});
 $('#f').addEventListener('submit',async e=>{
  e.preventDefault();
+ if($('#fn').value.trim()&&!$('#ft').value.trim()&&!$('#fhe').value.trim()&&!$('#fb').value.trim()&&scentShelf.getKey()){$('#fmsg').textContent='Looking up the official name and notes before saving…';await fillFromName()}
  const b={who:$('#fwho').value,name:$('#fn').value.trim(),house:$('#fh').value.trim(),top:list($('#ft').value),heart:list($('#fhe').value),base:list($('#fb').value),status:$('#fst').value,rating:$('#fr').value,memo:$('#fm').value.trim()};
  if(!b.name)return;
  const picked=[...$('#fl').selectedOptions].map(o=>o.value);
@@ -912,16 +914,34 @@ const timer=setTimeout(()=>{if(!allB.length)drawShelf()},10000);
  c.use('assets').then(a=>{assets=a;if(!a){$('#fp').hidden=true;$('#fpst').hidden=true;document.querySelector('label[for=fp]').hidden=true}});
  db=await c.use('db');
  if(!db){clearTimeout(timer);$('#sum').textContent='Sign in to Claude to see your collection.';return}
- db.collection('bottles').onSnapshot(s=>{clearTimeout(timer);allB=s.docs.map(d=>({id:d.id,...d.data()}));applyWho()},err=>{clearTimeout(timer);$('#sum').textContent='Could not load the collection.'});
+ db.collection('bottles').onSnapshot(s=>{clearTimeout(timer);allB=s.docs.map(d=>({id:d.id,...d.data()}));applyWho();setTimeout(autoComplete,500)},err=>{clearTimeout(timer);$('#sum').textContent='Could not load the collection.'});
  subProf();
  db.collection('progress').doc('me').onSnapshot(d=>{if(d.exists)progress={done:d.data().done||[]};drawProfile()},()=>{});
  db.collection('compliments').onSnapshot(s=>{compl=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));if(picked)pick(picked,false);drawProfile()},()=>{});
  db.collection('pairs').onSnapshot(s=>{pairs=s.docs.map(d=>({id:d.id,...d.data()}));drawLayer();if(picked)pick(picked,false)},()=>{});
 })();
+/* auto-complete bottles saved without notes */
+let autoRan=false;
+async function autoComplete(){
+ if(autoRan||!db||!scentShelf.getKey())return;autoRan=true;
+ const done=[];const todo=allB.filter(b=>!(b.top||[]).length&&!(b.heart||[]).length&&!(b.base||[]).length&&!b.autoTried);
+ for(const b of todo){
+  $('#sum').textContent='Looking up '+b.name+'…';
+  try{const c=await findBottle(b.house?b.name+' by '+b.house:b.name);
+   if(!c.top.length&&!c.heart.length&&!c.base.length){await db.collection('bottles').doc(b.id).update({autoTried:new Date().toLocaleDateString('en-CA')});continue}
+   const upd={name:c.name||b.name,house:c.house||b.house||'',top:c.top,heart:c.heart,base:c.base,lanes:c.lanes,autoTried:new Date().toLocaleDateString('en-CA')};
+   if(c.dna)upd.dna=c.dna;
+   await db.collection('bottles').doc(b.id).update(upd);
+   done.push('"'+b.name+'" is now '+upd.name+(upd.house?' by '+upd.house:''));
+  }catch(e){if(e&&e.code==='no_key')break;await db.collection('bottles').doc(b.id).update({autoTried:new Date().toLocaleDateString('en-CA')}).catch(()=>{})}
+ }
+ render();
+ if(done.length)alert('Filled in from a web search:\n'+done.join('\n')+'\nNotes and families were added. Check them on the shelf.');
+}
 /* settings */
 (()=>{const st=t=>$('#akeyst').textContent=t;
  if(scentShelf.getKey())st('A key is saved on this phone.');
- $('#akeysave').addEventListener('click',()=>{const v=$('#akey').value.trim();if(!v){st('Paste your key first.');return}scentShelf.setKey(v);$('#akey').value='';st('Saved on this phone.')});
+ $('#akeysave').addEventListener('click',()=>{const v=$('#akey').value.trim();if(!v){st('Paste your key first.');return}scentShelf.setKey(v);$('#akey').value='';st('Saved on this phone.');autoRan=false;autoComplete()});
  $('#akeyclear').addEventListener('click',()=>{scentShelf.clearKey();st('Key removed.')});
  $('#akeytest').addEventListener('click',async()=>{const v=$('#akey').value.trim()||scentShelf.getKey();if(!v){st('No key to test.');return}st('Testing…');$('#akeytest').disabled=true;
   try{const r=await scentShelf.testKey(v);st('Key works. Claude replied: '+r)}catch(e){st('Key test failed: '+(e&&e.message||'error'))}$('#akeytest').disabled=false});

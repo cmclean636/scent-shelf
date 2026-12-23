@@ -369,6 +369,7 @@ div.lrow{cursor:default}div.lrow[data-b]{cursor:pointer}
 .fampills{display:flex;flex-wrap:wrap;gap:8px}
 .fampills .ftag{min-height:36px;padding:0 12px;cursor:pointer;background:none;color:var(--mute);border:1px solid var(--line-strong);font-size:13px}
 .fampills .ftag.on{background:var(--fb);color:var(--fc);border-color:transparent}
+#relhouses .ftag.on,#relkinds .ftag.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .fprev{width:120px;height:150px;margin:4px 0 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .fprev .bot{height:130px}
 .fprev .note{margin:0;font-size:12px}
@@ -484,6 +485,23 @@ details.card[open] summary::after{transform:rotate(90deg)}
 </section>
 
 <section id="v-element" hidden><div id="elbox"></div></section>
+<section id="v-releases" hidden>
+<h1 class="title">Middle Eastern <i>watch</i></h1>
+<p class="note">Four kinds of bottle come out of these houses. Dupes copy a famous fragrance closely. Twists take one DNA and change part of it. Mixes blend two DNAs into one. Originals are the house's own idea.</p>
+<div class="seg" id="relmode" role="group" aria-label="Mode" style="margin-top:12px"><button type="button" data-rm="new" class="p" aria-pressed="true">New releases</button><button type="button" data-rm="you" aria-pressed="false">For you</button></div>
+<p class="note" id="relhelp"></p>
+<div class="fampills" id="relkinds" style="margin:10px 0"></div>
+<h3 class="glbl">Houses you follow</h3>
+<div class="group" style="padding:12px 14px">
+<div class="fampills" id="relhouses"></div>
+<div class="row" style="margin-top:10px"><input id="relhadd" placeholder="Add a house, e.g. Ard Al Zaafaran"><button class="b" id="relhaddb">Add</button></div>
+</div>
+<div id="relwinbox"><label for="relwin">Released in the last</label>
+<select id="relwin"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select></div>
+<button class="b p wide big" id="relgo" style="margin-top:12px">Check for new releases</button>
+<p class="note" id="relst"></p>
+<div class="grid" id="relres"></div>
+</section>
 
 <section id="v-profile" hidden>
 <h1 class="title">Your <i>profile</i></h1>
@@ -584,6 +602,7 @@ details.card[open] summary::after{transform:rotate(90deg)}
 <div class="sgroup">
 <a class="srow" href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Profile &amp; Collector Path</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none"/></svg></a>
 <a class="srow" href="#learn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Scent Elements &amp; Nose Drills</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none"/></svg></a>
+<a class="srow" href="#releases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 7 7 0 0 1 0-18z"/><path d="m17 6 .7 1.6 1.6.7-1.6.7L17 10.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg><span>Middle Eastern Release Watch</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none"/></svg></a>
 <a class="srow" href="#add" data-plus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a bottle</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none"/></svg></a>
 <div class="srow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Appearance</span><div class="seg themeseg" role="group" aria-label="Appearance"><button type="button" data-theme-set="dark">Dark</button><button type="button" data-theme-set="light">Light</button></div></div>
 <a class="srow" href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Settings &amp; Backup</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none"/></svg></a>
@@ -1225,6 +1244,101 @@ $('#lvres').addEventListener('click',async e=>{
  if(t.dataset.lvck){const[src,i]=t.dataset.lvck.split(':');const x=window._lv[src][+i];$('#cn').value=x.name;$('#ct').value=$('#ch').value=$('#cb').value='';lastCheck={name:x.name,house:x.house||''};location.hash='check';$('#look').click()}
 });
 
+/* middle eastern release watch */
+const REL_DEFAULT=['Lattafa','Armaf','Afnan','Rasasi','Al Haramain','French Avenue','Maison Alhambra','Khadlaj','Fragrance World','Dumont','Paris Corner','Ard Al Zaafaran'];
+const REL_KINDS=[['','All'],['dupe','Dupes'],['twist','Twists'],['mix','Mixes'],['original','Originals']];
+const REL_HELP={new:'Dated new releases from the houses you follow. Each check is one web search on your Anthropic credit.',you:'Popular and compliment getting bottles from these houses, picked from your liked notes and your most complimented bottles. Each search is one web search on your Anthropic credit.'};
+let relMode='new',relKind='';
+const relKey=x=>(String(x.house||'')+'|'+String(x.name||'')).toLowerCase().replace(/\s+/g,' ').trim();
+function relLoad(){let r={};try{r=JSON.parse(localStorage.getItem('ssRel')||'{}')}catch(e){}if(!Array.isArray(r.houses))r.houses=REL_DEFAULT.map(n=>({n,on:true}));for(const k of['items','seen','picks'])if(!Array.isArray(r[k]))r[k]=[];return r}
+function relSave(r){try{localStorage.setItem('ssRel',JSON.stringify(r))}catch(e){}}
+const REL_SPEC=`"style": "dupe" if a source says it closely copies one specific fragrance; "twist" if a source says it is based on one fragrance but changes it noticeably; "mix" if a source says it combines two fragrances; "original" if no source ties it to another fragrance.
+"of": the fragrances it copies or combines, as "Name by House" (one for dupe or twist, two for mix, none for original). Only list what a source states.
+"change": for a twist, what is different from the original; for a mix, how the two show up; else empty.`;
+function relNorm(i){
+ const ar=x=>Array.isArray(x)?x.map(v=>String(v).toLowerCase()).slice(0,12):[];
+ const style=['dupe','twist','mix','original'].includes(i.style)?i.style:'';
+ const of=Array.isArray(i.of)?i.of.map(x=>String(x).slice(0,80)).filter(Boolean).slice(0,2):[];
+ const dna=style==='original'?{kind:'original',original:''}:of.length&&style?{kind:'inspired',original:style==='mix'?of.join(' + '):of[0]}:undefined;
+ return{name:String(i.name||'').slice(0,80),house:String(i.house||'').slice(0,40),date:String(i.date||'').slice(0,10),price:String(i.price||'').slice(0,30),url:String(i.url||''),style,of,change:String(i.change||'').slice(0,160),why:String(i.why||'').slice(0,200),buzz:String(i.buzz||'').slice(0,120),top:ar(i.top),heart:ar(i.heart),base:ar(i.base),dna};
+}
+const styleLine=i=>i.style==='dupe'&&i.of[0]?'Dupe of '+i.of[0]:i.style==='twist'&&i.of[0]?'Twist on '+i.of[0]:i.style==='mix'&&i.of.length?'Mix of '+i.of.join(' + '):i.style==='original'?'Original':'';
+function drawRel(){
+ const r=relLoad();
+ $('#relmode').querySelectorAll('[data-rm]').forEach(x=>{const on=x.dataset.rm===relMode;x.classList.toggle('p',on);x.setAttribute('aria-pressed',on)});
+ $('#relhelp').textContent=REL_HELP[relMode];
+ $('#relwinbox').hidden=relMode!=='new';
+ $('#relgo').textContent=relMode==='new'?'Check for new releases':'Find picks for me';
+ $('#relkinds').innerHTML=REL_KINDS.map(([k,n])=>`<button type="button" class="ftag${k===relKind?' on':''}" data-relk="${k}" aria-pressed="${k===relKind}">${n}</button>`).join('');
+ $('#relhouses').innerHTML=r.houses.map((h,i)=>`<button type="button" class="ftag${h.on?' on':''}" data-relh="${i}" aria-pressed="${h.on}">${esc(h.n)}</button>`).join('');
+ const owned=new Set(bottles.filter(b=>b.status==='owned').map(b=>String(b.name).toLowerCase()));
+ let items=(relMode==='new'?r.items.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))):r.picks.slice());
+ const total=items.length;if(relKind)items=items.filter(i=>i.style===relKind);
+ window._rel=items;
+ $('#relres').innerHTML=items.length?items.map((i,ix)=>{const ln=autoLanes(i);const dr=dupRisk(i);const own=owned.has(String(i.name).toLowerCase());const sl=styleLine(i);
+  return`<div class="card"><div class="house">${esc(i.house)}${i.date?' · '+esc(i.date):''}${i.price?' · '+esc(i.price):''}</div><h3>${esc(i.name)}${i.isNew?' <span class="tag">New</span>':''}${own?' <span class="tag">You own it</span>':''}</h3>
+  ${sl?`<p style="margin:4px 0"><b>${esc(sl)}</b></p>`:''}${i.change?`<p class="note" style="margin:2px 0">${esc(i.change)}</p>`:''}
+  ${i.why?`<p style="margin:6px 0">${esc(i.why)}</p>`:''}${i.buzz?`<p class="note" style="margin:2px 0">${esc(i.buzz)}</p>`:''}
+  ${own?'':dupBanner(dr)}
+  <div class="chips">${ln.map(ftag).join('')}</div>
+  ${['top','heart','base'].map(t=>i[t].length?`<div class="tier"><b>${t[0].toUpperCase()+t.slice(1)}</b>${esc(i[t].join(', '))}</div>`:'').join('')}
+  <div class="row" style="margin-top:8px"><button class="b" data-relck="${ix}">Run the check</button><button class="b" data-relwl="${ix}">Want list</button>${/^https:\/\//.test(i.url)?`<a href="${esc(i.url)}" target="_blank" rel="noopener" class="note">Source</a>`:''}</div></div>`}).join(''):`<div class="empty">${total?'None of that kind in this list.':relMode==='new'?'No releases checked yet. Pick your houses and tap Check for new releases.':'No picks yet. Tap Find picks for me.'}</div>`;
+ const when=relMode==='new'?r.checked:r.picked;
+ if(when&&!$('#relst').textContent)$('#relst').textContent='Last searched '+when+'.';
+}
+$('#relmode').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;relMode=b.dataset.rm;$('#relst').textContent='';drawRel()});
+$('#relkinds').addEventListener('click',e=>{const b=e.target.closest('[data-relk]');if(!b)return;relKind=b.dataset.relk;drawRel()});
+$('#relhouses').addEventListener('click',e=>{const b=e.target.closest('[data-relh]');if(!b)return;const r=relLoad();const h=r.houses[+b.dataset.relh];if(h)h.on=!h.on;relSave(r);drawRel()});
+$('#relhaddb').addEventListener('click',()=>{const n=$('#relhadd').value.trim().slice(0,40);if(!n)return;const r=relLoad();if(!r.houses.some(h=>h.n.toLowerCase()===n.toLowerCase()))r.houses.push({n,on:true});relSave(r);$('#relhadd').value='';drawRel()});
+$('#relhadd').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#relhaddb').click()}});
+$('#relgo').addEventListener('click',async()=>{
+ if(!sample){$('#relst').textContent='Search is not available here.';return}
+ const r=relLoad();const houses=r.houses.filter(h=>h.on).map(h=>h.n);
+ if(!houses.length){$('#relst').textContent='Turn on at least one house first.';return}
+ const today=new Date().toLocaleDateString('en-CA');const mode=relMode;
+ $('#relgo').disabled=true;$('#relst').textContent=mode==='new'?'Searching '+houses.length+' houses for new releases…':'Finding picks for you…';
+ try{
+  if(mode==='new'){
+   const months=+$('#relwin').value||6;const now=new Date();const since=new Date(now.getFullYear(),now.getMonth()-months,now.getDate()).toLocaleDateString('en-CA');
+   const res=await sample.json(`Today is ${today}. Search the web for NEW fragrance releases from these houses: ${houses.join(', ')}.
+Only include a fragrance if a source you found (the brand's site or social post, a retailer listing, Fragrantica, Parfumo, or a fragrance news site) shows it was released or announced between ${since} and ${today}. Skip anything you cannot date to that window.
+${REL_SPEC}
+Return only JSON: {"items":[{"name":"exact product name","house":"brand","date":"YYYY-MM-DD or YYYY-MM shown by the source","style":"","of":[],"change":"","top":["note"],"heart":["note"],"base":["note"],"price":"typical US price if a retailer lists it, else empty","url":"https:// the page that shows the date"}]}. Up to 12 items, newest first. Notes lowercase, no adjectives.`,{webSearch:true,modelTier:'default'});
+   const prev=new Set(r.seen),firstRun=!r.checked;
+   const got=(Array.isArray(res.items)?res.items:[]).slice(0,12).map(relNorm).filter(i=>i.name&&/^https:\/\//.test(i.url)&&(!i.date||i.date>=since.slice(0,i.date.length)));
+   for(const i of got)i.isNew=!firstRun&&!prev.has(relKey(i));
+   const keep=r.items.filter(o=>!got.some(g=>relKey(g)===relKey(o))).map(o=>({...o,isNew:false}));
+   r.items=[...got,...keep].filter(i=>!i.date||i.date>=since.slice(0,i.date.length)).slice(0,40);
+   r.seen=[...new Set([...r.seen,...got.map(relKey)])].slice(-300);r.checked=today;relSave(r);
+   const nNew=got.filter(i=>i.isNew).length;
+   $('#relst').textContent=got.length?(firstRun?'Found '+got.length+' releases with a dated source.':'Found '+got.length+' releases, '+nNew+' new since your last check.')+' From a web search, so open Source to confirm.':'No dated releases found for those houses. Try 12 months or more houses.';
+  }else{
+   const T=taste(),own=bottles.filter(b=>b.status==='owned');
+   const cnt={};for(const x of compl.filter(x=>(x.who||'me')===who))cnt[x.bottle]=(cnt[x.bottle]||0)+1;
+   const topC=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,n])=>{const b=allB.find(x=>x.id===id);return b?b.name+(b.house?' by '+b.house:'')+' ('+n+' compliments)':''}).filter(Boolean);
+   const loved=own.filter(b=>b.rating==='love').map(b=>b.name).slice(0,12);
+   const dnas=[...new Set(own.map(b=>b.dna&&b.dna.kind==='inspired'?b.dna.original:'').filter(Boolean))];
+   const res=await sample.json(`Find 8 fragrances from these houses that this person would enjoy: ${houses.join(', ')}.
+Pick from bottles that are popular or known for getting compliments, judged from Fragrantica, Parfumo, Basenotes, Reddit fragrance communities or retailer reviews. Give a mix of dupes, twists, mixes and originals where the taste allows.
+Their liked notes: ${T.likes.map(x=>x.n).join(', ')||'unknown'}. Notes they avoid: ${T.dislikes.map(x=>x.n).join(', ')||'none'}.
+Bottles they love: ${loved.join(', ')||'none rated yet'}.
+Their most complimented bottles: ${topC.join('; ')||'none logged yet'}.
+Exclude anything they own: ${own.map(b=>b.name).join(', ')}. Do not suggest a dupe or twist of an original whose DNA they already own: ${dnas.join(', ')||'none'}.
+${REL_SPEC}
+"why": one sentence tying it to their liked notes or a complimented bottle by name. "buzz": a short factual phrase on its reputation from the source (for example "frequently called a compliment getter in Fragrantica reviews"), or empty if no source says so.
+Return only JSON: {"items":[{"name":"exact product name","house":"brand","style":"","of":[],"change":"","why":"","buzz":"","top":["note"],"heart":["note"],"base":["note"],"price":"typical US price","url":"https:// a page you used for it"}]}. Notes lowercase, no adjectives.`,{webSearch:true,modelTier:'default'});
+   const got=(Array.isArray(res.items)?res.items:[]).slice(0,10).map(relNorm).filter(i=>i.name&&/^https:\/\//.test(i.url));
+   r.picks=got;r.picked=today;relSave(r);
+   $('#relst').textContent=got.length?'Found '+got.length+' picks from a web search. Open Source to confirm before you buy.':'Nothing came back. Try turning on more houses.';
+  }
+ }catch(e){$('#relst').textContent=e&&e.code==='no_key'?'Add your API key in Settings first.':'Search failed. Try again in a minute.'}
+ $('#relgo').disabled=false;drawRel();
+});
+$('#relres').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||!window._rel)return;
+ if(t.dataset.relwl!=null){const d=window._rel[+t.dataset.relwl];const sl=styleLine(d);const b={name:d.name,house:d.house,top:d.top,heart:d.heart,base:d.base,lanes:autoLanes(d),status:'want',rating:'',memo:[sl,d.date?'Released '+d.date:''].filter(Boolean).join('. ')};if(d.dna)b.dna={...d.dna,src:d.url,checked:new Date().toLocaleDateString('en-CA')};if(await save(b))t.textContent='Added';return}
+ if(t.dataset.relck!=null){const d=window._rel[+t.dataset.relck];$('#cn').value=d.name;$('#ct').value=d.top.join(', ');$('#ch').value=d.heart.join(', ');$('#cb').value=d.base.join(', ');lastCheck={...d};location.hash='check';runCheck({...d})}
+});
+
 /* profile */
 const LESSONS=[
 ['pyramid','Read a note pyramid','Top notes show for the first 15 to 30 minutes, heart notes for the next few hours, base notes last longest. Judge a fragrance on skin at 1 minute, 30 minutes and 3 hours, not just the first spray.'],
@@ -1328,18 +1442,18 @@ $('#who').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!
 applyWho();
 
 /* routing */
-const VIEWS=['today','learn','profile','shelf','layer','discover','check','add','element','settings'];
+const VIEWS=['today','learn','profile','shelf','layer','discover','check','add','element','settings','releases'];
 function route(){
  const h=location.hash.slice(1)||'today';const t=h.startsWith('el-')?'element':h;const v=VIEWS.includes(t)?t:'today';
  if(v==='element')drawElement(h.slice(3));
  for(const s of VIEWS)$('#v-'+s).hidden=s!==v;
- if(v==='profile')drawProfile();if(v==='today')drawToday();
+ if(v==='profile')drawProfile();if(v==='today')drawToday();if(v==='releases')drawRel();
  const tab=v==='discover'||v==='check'?'check':v==='add'?'shelf':v;
  document.querySelectorAll('.tabbar a').forEach(a=>{if(a.dataset.t===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='layer')drawLayer();
  $('#storehead').hidden=!(v==='check'||v==='discover');
  $('#storeseg').querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===v));
- const BACK={add:['shelf','Shelf'],element:['learn','Elements'],profile:['','Back'],learn:['','Back'],settings:['','Back']}[v];
+ const BACK={add:['shelf','Shelf'],element:['learn','Elements'],profile:['','Back'],learn:['','Back'],settings:['','Back'],releases:['','Back']}[v];
  const br=$('#backrow');br.hidden=!BACK;if(BACK){br.textContent='‹ '+BACK[1];br.dataset.to=BACK[0]}
  if(lastView!==null&&lastView!==v){if(v==='check'&&lastView==='discover'&&!segNav)setTimeout(()=>$('#checkcard').scrollIntoView({block:'start'}),0);else scrollTo(0,0)}
  if(openSheet&&openSheet.id!=='pick')hideSheet(openSheet,true);
